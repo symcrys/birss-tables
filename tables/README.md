@@ -17,6 +17,10 @@ them name the scans the transcription was read from; those files are not part of
 changelog entries name `conventions-reference.md`, a file of that project that is not part of this
 repository either.
 
+## i-tensors and c-tensors
+
+An i-tensor stays the same under time reversal, a c-tensor changes sign.
+
 ## Generating matrices
 
 The tables name generating matrices by number. Equation (2.17) of the book (pp. 48–49) defines them; x, y
@@ -49,8 +53,8 @@ and z are orthogonal axes fixed in the crystal. The names in square brackets are
 | Table 7, p. 107, `(-6'2m')`, i-tensors | R_m, R_n | (R_m), (R_n) | as printed |
 | Table 7, p. 107, `-6m'2'`, group A and c-tensors | `-6m2`, R_m, R_n | `(-62m)`, (R_m), (R_n) | as printed |
 
-The notes in the table files give the reasons. Where a file keeps the printed entry, the app still
-shows the correct one.
+The notes in the table files give the reasons. Where a file keeps the printed entry, the app uses the
+correct one; for the symbols R_m and R_n it shows the printed symbol, the turned components and a note.
 
 ## Corrections
 

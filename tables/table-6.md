@@ -4,7 +4,7 @@ Source: scanned PDF pages 55-59 in `Birss Symmetry & Magnetism komplett.pdf`
 (printed book pages 91-98; the table is printed rotated by 90 degrees and spans these
 8 printed pages across 5 scanned-PDF pages)
 
-**Note**: Of the 122 magnetic point groups, this table lists only the 90 that carry independent information: the 32 classical (type I, unprimed) groups and the 58 black-and-white (type III, primed) groups. The remaining 32 "grey" (type II) groups are omitted — each is trivially derived from its classical counterpart (same i-tensor; every c-tensor vanishes identically, because time reversal itself is a symmetry operation).
+**Note**: Of the 122 magnetic point groups, this table lists only the 90 that carry independent information: the 32 classical (type I, unprimed) groups and the 58 black-and-white (type III, primed) groups. The remaining 32 "grey" (type II) groups are omitted — each is trivially derived from its classical counterpart (same i-tensor; for static properties every c-tensor vanishes, printed p. 123).
 
 **How to use this table / how it connects to the others**: this table has the same
 column layout as Table 3 (point-group symbol, symmetry operators, generating matrices
@@ -24,7 +24,8 @@ The first block of Table 6, on printed page 91 (scanned PDF pages 55-56), covers
 operation inside the parentheses: `3(2'⊥)`, not `3'(2⊥)`. The "Symmetry operators" of a
 black-and-white (primed) row can be derived from Table 3 as `M = H ∪ (G\H)'`: `G` is the classical
 group whose symbol remains when the primes are dropped, `H` the classical subgroup; the operations of
-`G` that are not in `H` are combined with time reversal.
+`G` that are not in `H` are combined with time reversal. For `2'm'm`, `-4'm2'` and `-6'2m'`, which Table 7
+prints in parentheses, `G` has to be turned into the setting of the row first.
 
 | System | Magnetic point group (International) | Magnetic point group (Shubnikov) | Classical subgroup (International) | Classical subgroup (Shubnikov) | Symmetry operators | Generating matrices of subgroup | Additional generating matrix |
 |---|---|---|---|---|---|---|---|
@@ -129,7 +130,8 @@ book), the 32 "non-magnetic"/grey groups `𝒢′` (type II — same Hermann-Mau
 with time-reversal `R`=`1'` itself a symmetry operator), and the 58 additional (black-and-white,
 primed) magnetic groups `𝓜` (type III). This table lists the 90 rows comprising `𝒢` (32, "Classical
 subgroup" = `-`) and `𝓜` (58); the 32 grey groups `𝒢′` are omitted, since for each of them the
-i-tensor is identical to the same-named `𝒢` row and every c-tensor vanishes identically.
+i-tensor is identical to the same-named `𝒢` row and, for static properties, every c-tensor vanishes
+(printed p. 123).
 
 **2026-06 verification pass (complete)**: All 90 rows have been cross-checked column-by-column
 (Classical subgroup International/Shubnikov, Symmetry operators, Generating matrices of subgroup,

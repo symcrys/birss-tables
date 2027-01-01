@@ -76,7 +76,8 @@ groups and is referenced by the other tables:
 - **2026-06-16** (`53a17ed`): Fixed two generator misprints inherited from the book: `6mm`
   σ(4),σ(4),σ(6) → σ(3),σ(4),σ(6); `-6m2` σ(2),σ(5),σ(6) → σ(4),σ(5),σ(6). Confirmed by
   cross-referencing with Table 6, which independently lists generators for the same 32 classical
-  groups.
+  groups. As printed, `6mm` would have no 6-fold axis (σ(4) and σ(6) generate `3m`), and σ(2) of
+  `-6m2` contradicts the reference axis `-2//y` of Table 4a.
 - **2026-06-17** (`0e05601`): Fixed a Schoenflies symbol typo for `-1`: C<sub>1</sub>(S<sub>2</sub>)
   → C<sub>i</sub>(S<sub>2</sub>) (the subscript "i" had been misread as "1" during OCR).
 - **2027-01-01**: References to `conventions-reference.md` replaced; that file is not part of this repository

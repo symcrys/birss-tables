@@ -68,7 +68,12 @@ const place = (hash: string): string => {
 function writeAddress(): void {
   const next = address();
   if (next === location.hash) return;
-  try { history[place(next) === place(location.hash) ? 'replaceState' : 'pushState'](history.state, '', next); } catch { /* embedded previews */ }
+  const here = place(location.hash), there = place(next);
+  try {
+    if (there === here) history.replaceState(history.state, '', next);
+    // A sheet opened from its list is marked, so that “← Groups” goes back instead of adding an entry.
+    else history.pushState({ fromList: there === `${here}/open` }, '', next);
+  } catch { /* embedded previews */ }
 }
 
 const PAGE: Record<Tab, () => string> = {
@@ -120,7 +125,13 @@ document.addEventListener('click', (e) => {
   else if ('fxopen' in d) S.fxOpen = !S.fxOpen;
   else if (d.fx) { S.effect = d.fx; S.fxOpen = false; if (narrow()) after = () => reveal(find('.sheet')); }
   else if (d.tg) { S.tg = d.tg; after = () => reveal(find('#result')); }
-  else if (d.help) { S.tab = 'help'; render(); find(`[data-sec="${d.help}"]`)?.scrollIntoView(); return; }
+  else if (d.help) {
+    S.tab = 'help';
+    render();
+    const section = find(`[data-sec="${d.help}"]`);
+    if (section) { section.tabIndex = -1; section.scrollIntoView(); section.focus({ preventScroll: true }); }
+    return;
+  }
   else if (d.toc) { document.getElementById(`help-${d.toc}`)?.scrollIntoView({ behavior: calm() }); return; }
   else if ('totensor' in d) {
     const magnetic = S.tab === 'magnetic';
@@ -136,7 +147,10 @@ document.addEventListener('click', (e) => {
     S.greyFrom = D.grey.some((x) => x.sym === d.goto) ? t.group : null;
     if (t.tab === 'classes') { S.cls = t.group; S.sel = { rank: t.rank, k: t.k }; } else { S.mag = t.group; S.msel = { rank: t.rank, k: t.k }; }
     S.tab = t.tab; S.q = ''; S.open = true; S.gen = null; after = () => scrollTo(0, 0);
-  } else if ('back' in d) S.open = false;
+  } else if ('back' in d) {
+    if ((history.state as { fromList?: boolean } | null)?.fromList) { history.back(); return; }
+    S.open = false;
+  }
   else return;
   render();
   after?.();

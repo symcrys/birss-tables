@@ -182,7 +182,7 @@ export function viewDots(form: Form, base: string): string {
     let mark = `<circle cx="${x}" cy="${y}" r="2.5" fill="var(--muted)"/>`;
     if (isHalfDifference(t)) {
       used.half = true;
-      mark = `<circle cx="${x}" cy="${y}" r="8" fill="var(--card)" stroke="var(--text)" stroke-width="1.8"/><path d="M${x - 5.7} ${y - 5.7}l11.4 11.4M${x + 5.7} ${y - 5.7}l-11.4 11.4" stroke="var(--text)" stroke-width="1.8" fill="none"/>`;
+      mark = `<circle cx="${x}" cy="${y}" r="8" fill="var(--card)" stroke="var(--ink)" stroke-width="1.8"/><path d="M${x - 5.7} ${y - 5.7}l11.4 11.4M${x + 5.7} ${y - 5.7}l-11.4 11.4" stroke="var(--ink)" stroke-width="1.8" fill="none"/>`;
     } else if (t.length) {
       const [k, p] = t[0] as Term;
       if (!slot.has(p)) used.alone = true;

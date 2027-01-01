@@ -20,13 +20,13 @@ node tools/check-build.ts
 
 ## 2. Operate the app in a browser
 
-`npm run build`, then `npm run preview`, and use what the change touches, as a user would:
+`npm run build`, then `npx app-kit-server dist 4173`, and use what the change touches, as a user would:
 
 - English and German, switching in both directions;
 - light and dark;
 - tablet (landscape and portrait) and phone width;
 - with the keyboard;
-- offline: open with `?sw`, load once, cut the network, reload;
+- offline: open with `?sw`, load once, cut the network, reload (`npm run preview` does not serve offline);
 - the browser console stays free of errors.
 
 ## 3. Report

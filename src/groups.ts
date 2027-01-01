@@ -17,8 +17,9 @@ export const kindName = (k: number | 'P' | 'A'): string => (k === 0 || k === 'P'
 export const axesTex = (a: string): string => (a === 'any' ? L('beliebig', 'any') : tex(a.replace(/(-?\d'?)\/\/([xyz])/g, (_, n, x) => `${symTex(n)}\\parallel ${x}`)));
 
 export function groupList(list: readonly Group3D[], current: string): string {
-  // Spaces, typographic primes and m-3 (the spelling of International Tables) count as in Birss.
-  const norm = (s: string) => String(s || '').replace(/<\/?sub>/g, '').toLowerCase().replace(/\s+/g, '').replace(/\u0332|[_’‘′´`]/g, "'").replace(/m('?)-3/g, 'm$13');
+  // Spaces, typographic primes, the parentheses of turned groups and m-3 (the spelling of International Tables)
+  // do not matter.
+  const norm = (s: string) => String(s || '').replace(/<\/?sub>/g, '').toLowerCase().replace(/\s+/g, '').replace(/\u0332|[_’‘′´`]/g, "'").replace(/m('?)-3/g, 'm$13').replace(/[()]/g, '');
   const q = norm(S.q);
   const hit = (g: Group3D) => !q || [g.sym, g.schoen, g.shub].some((s) => norm(s).includes(q));
   let html = '';

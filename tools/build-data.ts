@@ -460,14 +460,8 @@ export function buildData(): { data: Data; report: Report } {
   };
   // Hall constant: antisymmetric in the first pair
   const hall = c3.map((c) => unit([c, 1], [c[1]! + c[0]! + c[2]!, 1]));
-  // P_ijk (B = μH + PHH): totally symmetric, written as further conditions on the form without intrinsic symmetry
-  const total = [
-    ...c3.map((c) => unit([c, 1], [c[0]! + c[2]! + c[1]!, -1])),
-    unit(['xyz', 1], ['xzy', 1], ['yzx', -1], ['yxz', -1]), unit(['yzx', 1], ['yxz', 1], ['zxy', -1], ['zyx', -1]),
-  ];
   for (const g of all) {
     tensor[g.sym]!['3.A.E.Hall'] = pack(3, constrain(basis(g.sym, 3, 'Axial', 'General', 'Even'), hall));
-    tensor[g.sym]!['3.A.O.P'] = pack(3, constrain(basis(g.sym, 3, 'Axial', 'General', 'Odd'), total));
   }
 
   const data: Data = {

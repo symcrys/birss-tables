@@ -17,13 +17,13 @@ export function initCopy(): void {
     if (b) r.setEndAfter(b);
     const box = document.createElement('div');
     box.append(r.cloneContents());
-    let found = false;
+    let found = false; // the selection holds a formula: then the browser’s own copy would double it
     box.querySelectorAll('.katex').forEach((k) => {
       const t = k.querySelector('annotation')?.textContent || '';
       const plain = plainTex(t);
       // With a prime every symbol, without one only group symbols; other formulas stay as they look.
       const use = !plain.includes('\\') && (/\\(underline|bar)\b/.test(t) || /^\(?[0-9m/:.]+\)?$/.test(plain));
-      found ||= use;
+      found = true;
       k.replaceWith(use ? plain : k.querySelector('.katex-html')?.textContent.replace(/\u200b/g, '') || '');
     });
     if (!found) return;

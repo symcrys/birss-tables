@@ -47,3 +47,13 @@ test('the page loads no script, style or font from elsewhere', () => {
     assert.doesNotMatch(read(p), /<link[^>]+href="(https?:)?\/\//, p);
   }
 });
+
+test('every style variable that is used is defined, here or in app-kit', () => {
+  const shared = new URL('./', import.meta.resolve('@symcrys/app-kit/css/header.css'));
+  const styles = [...walk('css').map(read), ...readdirSync(shared).filter((n) => n.endsWith('.css')).map((n) => readFileSync(new URL(n, shared), 'utf8'))];
+  const defined = new Set(styles.concat(read('index.html')).flatMap((s) => [...s.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1])));
+  for (const p of [...walk('css'), ...walk('src').filter((f) => f.endsWith('.ts')), 'index.html']) {
+    // a name completed in code (var(--s${n})) is left out
+    for (const [, name] of read(p).matchAll(/var\((--[a-z0-9-]+)(?=[),])/g)) assert.ok(defined.has(name), `${p}: ${name}`);
+  }
+});

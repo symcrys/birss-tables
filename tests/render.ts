@@ -70,7 +70,7 @@ export async function renderTests(): Promise<void> {
     for (const key of Object.keys(D.tensor['4mm'] ?? {})) {
       const [rank, kind, tp, intr] = key.split('.');
       S.form = { rank: Number(rank), kind, tp, intr } as typeof S.form;
-      if (intr === 'Hall' || intr === 'P') continue; // only as effects
+      if (intr === 'Hall') continue; // only as effects
       assert.equal(formKey(), key);
       clean(tensorsPage(), key);
     }

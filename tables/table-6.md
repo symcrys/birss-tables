@@ -4,7 +4,7 @@ Source: scanned PDF pages 55-59 in `Birss Symmetry & Magnetism komplett.pdf`
 (printed book pages 91-98; the table is printed rotated by 90 degrees and spans these
 8 printed pages across 5 scanned-PDF pages)
 
-**Note**: Of the 122 magnetic point groups, this table lists only the 90 that carry independent information: the 32 classical (type I, unprimed) groups and the 58 black-and-white (type III, primed) groups. The remaining 32 "grey" (type II) groups are omitted — each is trivially derived from its classical counterpart (same i-tensor; every c-tensor vanishes identically; see `conventions-reference.md` §11 and §13, rule (a)).
+**Note**: Of the 122 magnetic point groups, this table lists only the 90 that carry independent information: the 32 classical (type I, unprimed) groups and the 58 black-and-white (type III, primed) groups. The remaining 32 "grey" (type II) groups are omitted — each is trivially derived from its classical counterpart (same i-tensor; for static properties every c-tensor vanishes, printed p. 123).
 
 **How to use this table / how it connects to the others**: this table has the same
 column layout as Table 3 (point-group symbol, symmetry operators, generating matrices
@@ -19,10 +19,13 @@ up its row in Table 7.
 
 The first block of Table 6, on printed page 91 (scanned PDF pages 55-56), covers the triclinic and monoclinic magnetic point groups. The book uses the same overall structure as Table 3, with the magnetic point-group symbol, the classical subgroup, the symmetry operators of the magnetic group, and the generating matrices listed in separate columns. In this transcription, inversion is written with `-` and time reversal with `'`.
 
-**Notation and derivation**: see `conventions-reference.md` §11 for the time-reversal prime notation
-(including the prime-placement rule for grouped terms `n(m')`, not `n'(m)`), and §12 for the
-`M = H ∪ (G\H)'` formula used to derive/verify the "Symmetry operators" column for the
-black-and-white (primed) rows from Table 3.
+**Notation and derivation**: the prime follows the order of the operation and precedes the axis, e.g.
+`2'_z`, `±-4'_z`. In a grouped term `n(m)` the number `n` is a count, so the prime belongs to the
+operation inside the parentheses: `3(2'⊥)`, not `3'(2⊥)`. The "Symmetry operators" of a
+black-and-white (primed) row can be derived from Table 3 as `M = H ∪ (G\H)'`: `G` is the classical
+group whose symbol remains when the primes are dropped, `H` the classical subgroup; the operations of
+`G` that are not in `H` are combined with time reversal. For `2'm'm`, `-4'm2'` and `-6'2m'`, which Table 7
+prints in parentheses, `G` has to be turned into the setting of the row first.
 
 | System | Magnetic point group (International) | Magnetic point group (Shubnikov) | Classical subgroup (International) | Classical subgroup (Shubnikov) | Symmetry operators | Generating matrices of subgroup | Additional generating matrix |
 |---|---|---|---|---|---|---|---|
@@ -127,8 +130,8 @@ book), the 32 "non-magnetic"/grey groups `𝒢′` (type II — same Hermann-Mau
 with time-reversal `R`=`1'` itself a symmetry operator), and the 58 additional (black-and-white,
 primed) magnetic groups `𝓜` (type III). This table lists the 90 rows comprising `𝒢` (32, "Classical
 subgroup" = `-`) and `𝓜` (58); the 32 grey groups `𝒢′` are omitted, since for each of them the
-i-tensor is identical to the same-named `𝒢` row and every c-tensor vanishes identically (see
-`conventions-reference.md` §11 and §13, rule (a)).
+i-tensor is identical to the same-named `𝒢` row and, for static properties, every c-tensor vanishes
+(printed p. 123).
 
 **2026-06 verification pass (complete)**: All 90 rows have been cross-checked column-by-column
 (Classical subgroup International/Shubnikov, Symmetry operators, Generating matrices of subgroup,
@@ -254,7 +257,7 @@ fresh scans of the printed book pages. Fixes:
 - `6'/m'mm'`: additional generator `σ'(2)` → `σ'(3)` — here the transcription was faithful and the
   **book itself misprints** σ̲(2): 2'_y collides with the unprimed 2_y ∈ H = `-3m`, and closing the
   printed generators yields the grey group `-3m1'` rather than a type-III group. New book misprint,
-  analogous to the two documented in `conventions-reference.md`.
+  analogous to the two in Table 3 ([`README.md`](README.md#misprints-in-the-book)).
 - `6'/mm'm` (**corrected 2026-07-04**, reversing the 2026-07-02 reading): the book prints
   generators σ(2), σ(5), σ(6) — and that IS the correct reading. The earlier override to σ(4)
   argued from the nomenclature full-HM `6'/m 2'/m 2/m'`, which is transcribed from ITC Table
@@ -273,7 +276,7 @@ for all 90 rows (verified computationally).
 
 **2026-06-30 independent verification (trigonal block, no changes)**: An independent audit of the
 11 trigonal rows (`3, -3, -3', 32, 32', 3m, 3m', -3m, -3m', -3'm', -3'm`) re-derived the six primed
-rows' Symmetry operators via `M = H ∪ (G\H)'` (§12 of `conventions-reference.md`) from Table 3, and
+rows' Symmetry operators via `M = H ∪ (G\H)'` from Table 3, and
 additionally cross-checked the block against scans of the original source, R. R. Birss, *Proc. Phys.
 Soc.* **79**, 946 (1962), Table 2(a). No errors found — all 11 rows are internally consistent and
 match both the group-theoretic derivation and the original source. This confirms, independently of
@@ -312,7 +315,7 @@ Book misprint found in the same pass (documentation only, no change):
   black-and-white group, and it has no fourfold rotoinversion although it contains `-1'` and
   `±4_z`. The row's own generators σ(4), σ(7), σ'(1) give `±-4'_z`. The table has held the correct
   value since the 2026-06 passes, without a record that the print differs. Sixth documented book
-  error (see `conventions-reference.md`).
+  error (see [`README.md`](README.md#misprints-in-the-book)).
 
 **2027-01-01 orientation of the classical subgroups (one further book misprint, no change)**: For the 58
 black-and-white rows the group generated by the printed σ(N) of the classical subgroup was compared with
@@ -356,3 +359,5 @@ because `3(2⊥)` leaves the directions of the axes open.
   `4/m'mm`.
 - **2026-12-26** (PR #11): References to the sections of `conventions-reference.md` corrected (§11–§13).
 - **2027-01-01**: Documented the book misprint in the classical subgroup of `6'/mm'm`. No data change.
+- **2027-01-01**: References to `conventions-reference.md` replaced; that file is not part of this repository
+  any more. No data change.

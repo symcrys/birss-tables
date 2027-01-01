@@ -1,0 +1,4 @@
+# built app
+dist/
+node_modules/
+.wrangler/

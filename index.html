@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-app="birss-tables">
+<head>
+<meta charset="utf-8">
+<script>try { const v = localStorage.getItem(document.documentElement.dataset.app + '-theme'); if (v === 'light' || v === 'dark') document.documentElement.dataset.theme = v; } catch {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-de="Birss Tables – Materialtensoren und Kristallsymmetrie">Birss Tables – material tensors and crystal symmetry</title>
+<meta name="description" content="Which components of a material tensor the symmetry of a crystal allows: tables for the crystallographic and magnetic point groups, after R. R. Birss." data-de-content="Welche Komponenten eines Materialtensors die Symmetrie eines Kristalls erlaubt: Tabellen für die kristallographischen und magnetischen Punktgruppen nach R. R. Birss.">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151c23" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<header class="header">
+  <div class="appName">
+    <img src="icons/favicon.svg" alt="" width="32" height="32">
+    <h1>Birss Tables</h1>
+  </div>
+  <div class="modeSlot">
+    <nav class="tabs" aria-label="Areas" data-de-aria-label="Bereiche">
+      <button type="button" data-tab="classes" data-icon="crystal"><span data-de="Kristallklassen">Crystal classes</span></button>
+      <button type="button" data-tab="magnetic" data-icon="magnet"><span data-de="Magnetische Gruppen">Magnetic groups</span></button>
+      <button type="button" data-tab="tensors" data-icon="tensor"><span data-de="Tensoren">Tensors</span></button>
+    </nav>
+  </div>
+  <div class="headerEnd">
+  <button type="button" class="button" id="menu-button" aria-expanded="false" data-de="☰ Menü">☰ Menu</button>
+  <div class="headtools">
+    <button type="button" class="linkcopy theme" data-theme-switch aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.8 8.8 0 0 1 9.5 3.5a8.8 8.8 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="themeName"></span></button>
+    <button type="button" class="linkcopy language" data-lang-switch lang="de" data-de-lang="en" data-de="EN" title="Die App auf Deutsch anzeigen." data-de-title="Show the app in English." aria-label="Deutsch" data-de-aria-label="English">DE</button>
+    <button type="button" class="helpbtn" data-tab="help" title="Help: what the app shows and how to read the tables" data-de-title="Hilfe: was die App zeigt und wie man die Tabellen liest" aria-label="Help" data-de-aria-label="Hilfe">?</button>
+  </div>
+  <a class="portal-link" data-portal-link href="https://symcrys.org/"></a>
+  </div>
+</header>
+<main id="main"></main>
+<noscript><p>This app needs JavaScript.</p></noscript>
+<script type="module" src="src/main.ts"></script>
+</body>
+</html>

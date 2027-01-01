@@ -68,7 +68,8 @@ Search engines may index this address.
    **Selected branches and tags**, then **Add deployment branch or tag rule**, as type **Tag**, `v*.*.*`, **Add rule**.
    Switch on **Required reviewers** with yourself as reviewer, leave **Prevent self-review** off, **Save protection
    rules**. Without this, anyone with write access could tag an unreviewed commit whose own workflow reads the key; with
-   it every publication waits for your click.
+   it this key is used only after your click. The key of the test address needs no click and covers the routes of the
+   same domain (step 3 there).
 4. In this environment create the secrets `CLOUDFLARE_API_TOKEN` (the key from step 2) and `CLOUDFLARE_ACCOUNT_ID`, the
    latter without a line break at the end.
 
@@ -79,8 +80,11 @@ Add no DNS record and no route by hand: the portal has brought the record, Wrang
 The release itself is described in the [README](../README.md#versions-and-releases). After the tag, **Deploy** waits:
 open the run under **Actions**, **Review deployments**, tick `production`, **Approve and deploy**. Without the keys the
 job `publish` fails although `release.yml` has already created the GitHub release: add them and re-run the failed job
-(an older release is refused once a newer tag exists). To bring back an older version, start **Deploy** by hand on its
-tag (**Actions**, **Deploy**, **Run workflow**, the tag under **Tags**).
+(an older release is refused once a newer tag exists). A run that nobody approves within 30 days fails. Approve or
+reject a waiting run before you set the next tag: only one run of **Deploy** is active at a time.
+
+To bring back an older version, start **Deploy** by hand on its tag (**Actions**, **Deploy**, **Run workflow**, the tag
+under **Tags**).
 
 ## Notes
 

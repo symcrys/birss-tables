@@ -36,8 +36,10 @@ jobs:
             capture && /^\[.*\]:/ { exit }
             capture { print }
           ' CHANGELOG.md)
+          # no section, no release: the tag was set before the release pull request
           if [ -z "$NOTES" ]; then
-            NOTES="See CHANGELOG.md."
+            echo "::error::CHANGELOG.md has no section for ${VERSION}."
+            exit 1
           fi
           {
             echo "notes<<EOF"

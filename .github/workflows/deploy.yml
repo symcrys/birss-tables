@@ -38,6 +38,10 @@ jobs:
             echo "::error::Tag ${GITHUB_REF_NAME} does not match src/version.ts (${APP})."
             exit 1
           fi
+          if ! grep -qF "## [${APP}]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section for ${APP}: the tag was set before the release pull request."
+            exit 1
+          fi
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

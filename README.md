@@ -55,7 +55,8 @@ site changes only with a release:
 
 1. Release pull request: raise the version in `src/version.ts` and `package.json` (then `npm install`, so that
    `package-lock.json` follows); in `CITATION.cff` set version and date (the file comes with the first release); in
-   `CHANGELOG.md` move the entries under `## [Unreleased]` under a new heading `## [x.y.z] - YYYY-MM-DD`.
+   `CHANGELOG.md` move the entries under `## [Unreleased]` under a new heading `## [x.y.z] - YYYY-MM-DD`. With the
+   first release also the introduction above, which says that the app is not yet published.
 2. After the merge, set the tag on the latest state of `main`:
    ```bash
    git fetch && git log --oneline -1 origin/main     # is this the release pull request?

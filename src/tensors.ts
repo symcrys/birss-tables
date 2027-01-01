@@ -44,9 +44,9 @@ export function tensorsPage(): string {
   }
   const nAllowed = groups122().filter((x) => indexOf(x.sym) >= 0).length;
   const classes: { name: string; note: string; list: (MagneticGroup | GreyGroup)[] }[] = [
-    { name: L('Farblos', 'Colourless'), note: L('ohne Zeitumkehr', 'no time reversal'), list: D.magnetic.filter((x) => !x.sub) },
-    { name: L('Grau', 'Grey'), note: L('Zeitumkehr allein ist Symmetrie', 'time reversal alone is a symmetry'), list: D.grey },
-    { name: L('Schwarz-weiss', 'Black-and-white'), note: L('Zeitumkehr nur kombiniert', 'time reversal only combined'), list: D.magnetic.filter((x) => x.sub) }
+    { name: term('colourless', L('Farblos', 'Colourless')), note: L('ohne Zeitumkehr', 'no time reversal'), list: D.magnetic.filter((x) => !x.sub) },
+    { name: term('grey', L('Grau', 'Grey')), note: L('Zeitumkehr allein ist Symmetrie', 'time reversal alone is a symmetry'), list: D.grey },
+    { name: term('blackwhite', L('Schwarz-weiss', 'Black-and-white')), note: L('Zeitumkehr nur kombiniert', 'time reversal only combined'), list: D.magnetic.filter((x) => x.sub) }
   ];
   const chip = (x: MagneticGroup | GreyGroup) => {
     const i = indexOf(x.sym), state = i < 0 ? 'no' : i === f ? 'same' : 'yes';
@@ -61,7 +61,7 @@ export function tensorsPage(): string {
     ${facts([[L('Gleichung', 'Equation'), tex(fx.eqn)], [term('intr', L('Indexsymmetrie', 'Index symmetry')), indexSymmetry(fx)], [L('Grössen', 'Quantities'), quantities(fx)], [L('Beispiele', 'Examples'), Array.isArray(fx.ex) ? L(...fx.ex) : fx.ex ?? '']])}
     ${fx.note ? `<p class="note">${L(...fx.note)}</p>` : ''}
     ${fx.aniso ? `<p class="note">${L('Weil α₁² + α₂² + α₃² = 1 gilt, ist die Zahl der Anisotropiekonstanten kleiner als die Zahl der Komponenten.', 'Because α₁² + α₂² + α₃² = 1, there are fewer anisotropy constants than components.')}</p>` : ''}
-    ${fx.ferro ? `<p class="note">${L('Gesättigter Ferro- oder Ferrimagnet: Birss nimmt für diese Grösse die Kristallklasse, ohne die Spins zu berücksichtigen (ihre Richtung steht in den α). Dafür also die farblose Gruppe wählen.', 'Saturated ferro- or ferrimagnet: for this quantity Birss uses the crystal class, ignoring the spins (their direction is in the α). So choose the colourless group.')}</p>` : ''}
+    ${fx.ferro ? `<p class="note">${L('Gesättigter Ferro- oder Ferrimagnet: Birss nimmt für diese Grösse die Kristallklasse, ohne die Spins zu berücksichtigen (ihre Richtung steht in den α). Dafür also nicht die Gruppe des geordneten Kristalls wählen, sondern die farblose mit dem Symbol der Klasse oder die graue dazu; beide geben dieselbe Form.', 'Saturated ferro- or ferrimagnet: for this quantity Birss uses the crystal class, ignoring the spins (their direction is in the α). So do not choose the group of the ordered crystal but the colourless one with the symbol of the class or the corresponding grey one; both give the same form.')}</p>` : ''}
     ${fx.transport ? `<p class="note">${L('Transportgrösse: Birss nimmt die Eigensymmetrie aus dem Satz von Onsager und lässt für schwarz-weisse Gruppen nur die Operationen ohne Zeitumkehr gelten (klassische Untergruppe). Wo physikalische Überlegungen es zulassen, lässt er auch die räumliche Symmetrie der ganzen Gruppe gelten, wie bei einem i-Tensor; diese Form zeigt die App.', 'Transport property: Birss takes the intrinsic symmetry from Onsager’s theorem and, for black-and-white groups, admits only the operations without time reversal (classical subgroup). Where physical considerations permit, he also admits the spatial symmetry of the whole group, as for an i-tensor; this is the form the app shows.')}${otherWay(g, key)}</p>` : ''}
     ${fx.open ? `<p class="note">${L('P ist in allen drei Indizes symmetrisch, weil der Term aus einer freien Energie folgt. Damit geht die App über das Buch hinaus, das nur einen Teil dieser Beziehungen verwendet; in manchen Gruppen bleiben deshalb weniger unabhängige Komponenten als dort.', 'P is symmetric in all three indices because the term follows from a free energy. This goes beyond the book, which uses only part of these relations; in some groups fewer independent components remain than there.')}</p>` : ''}`;
   else head = `<h1>${L('Allgemeiner Tensor', 'General tensor')}: ${L('Rang', 'rank')} ${rank}, ${kindName(S.form.kind)}, ${S.form.tp === 'E' ? 'i' : 'c'}</h1>${facts([[term('intr', L('Indexsymmetrie', 'Index symmetry')), rank < 2 ? '' : L(INTR[S.form.intr][0], INTR[S.form.intr][1])]])}`;
@@ -74,14 +74,11 @@ export function tensorsPage(): string {
   </section></div>`;
 }
 
-/* Where the button at the group symbol leads: the sheet of the group, at the same tensor. */
-export interface SheetTarget { tab: 'classes' | 'magnetic'; group: string; rank: number; k: number }
+/* Where the button at the group symbol leads: the sheet of the magnetic group, at the same tensor. The sheets of the
+   crystal classes are another matter (spatial symmetry only), and a grey group has no sheet. */
+export interface SheetTarget { group: string; rank: number; k: number }
 export function sheetTarget(symbol: string, key: string): SheetTarget | null {
   const [r = '', kind, tp] = key.split('.');
-  const rank = +r, axial = kind === 'A' ? 1 : 0;
-  const grey = D.grey.find((x) => x.sym === symbol);
-  if (grey) return tp === 'E' ? { tab: 'classes', group: grey.parent, rank, k: axial } : null; // c-tensors vanish in a grey group, so there is no sheet
-  const g = D.magnetic.find((x) => x.sym === symbol) as MagneticGroup;
-  if (!g.sub && tp === 'E') return { tab: 'classes', group: g.parent, rank, k: axial };
-  return { tab: 'magnetic', group: g.sym, rank, k: (tp === 'O' ? 2 : 0) + axial };
+  if (!D.magnetic.some((x) => x.sym === symbol)) return null;
+  return { group: symbol, rank: +r, k: (tp === 'O' ? 2 : 0) + (kind === 'A' ? 1 : 0) };
 }

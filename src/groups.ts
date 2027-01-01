@@ -36,7 +36,7 @@ export function groupList(list: readonly Group3D[], current: string): string {
     html += '</div>';
   }
   const greys = q && list === D.magnetic ? D.grey.filter((g) => norm(g.sym).includes(q) && q.includes("1'")) : [];
-  if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: graue Gruppe. Die i-Tensoren gleichen denen der Kristallklasse, alle c-Tensoren verschwinden.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey group. The i-tensors equal those of the crystal class, all c-tensors vanish.`)}</p>`;
+  if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: grau. Graue Gruppen haben hier kein eigenes Blatt; ihre Tensoren zeigt der Tensorbereich.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey. Grey groups have no page of their own here; the tensor area shows their tensors.`)}</p>`;
   return html || `<p class="muted small">${L('Nichts gefunden. Zeitumkehr wird als \' geschrieben, zum Beispiel 4\'mm\'.', 'Nothing found. Time reversal is written as \', for example 4\'mm\'.')}</p>`;
 }
 
@@ -85,6 +85,9 @@ export const turnText = (t: number | string[]): string => {
   return tex(`(x',y',z')\\parallel(${t.map(dir).join(',\\,')})`);
 };
 
+/** The magnetic group of a non-magnetic crystal of a class: with it a crystal class opens in the tensor area. */
+export const greyOf = (cls: string): string => `${cls}1'`;
+
 export function sheet(group: Group3D, magnetic: boolean): string {
   const g = group as MagneticGroup;
   const sel = magnetic ? S.msel : S.sel;
@@ -102,8 +105,7 @@ export function sheet(group: Group3D, magnetic: boolean): string {
   if (cell.rot && cell.br) notes += `<p class="note">${L('Die Formklasse nennt die Komponenten in ihren eigenen, gedrehten Achsen. Gezeigt sind sie umgerechnet auf die Achsen der Gruppe.', 'The form class names the components in its own, rotated axes. They are shown converted to the axes of the group.')}</p>`;
   if (cell.rot && !cell.br) notes += `<p class="note">${L('Im Buch steht hier die Formklasse ohne Klammern (Druckfehler). Richtig ist die gedrehte Form, die hier gezeigt wird.', 'The book prints this form class without parentheses (misprint). The rotated form shown here is the correct one.')}</p>`;
   if (turned(g)) notes = `<p class="note">${L(`Die Klammer um das Symbol heisst: Die Gruppe ist gedreht zur üblichen Aufstellung ihrer Kristallklasse ${tex(symTex(g.parent))} beschrieben. Es gelten die Bezugsachsen oben.`, `Parentheses around the symbol: the group is described turned against the usual setting of its crystal class ${tex(symTex(g.parent))}. The reference axes above apply.`)}</p>` + notes;
-  const fromGrey = !magnetic && S.greyFrom === g.sym ? `<p class="note">${L(`Aufgerufen für die graue Gruppe ${sym(`${g.sym}1'`)}: Ihre i-Tensoren sind die dieser Kristallklasse, ihre c-Tensoren verschwinden.`, `Opened for the grey group ${sym(`${g.sym}1'`)}: its i-tensors are those of this crystal class, its c-tensors vanish.`)}</p>` : '';
-  return `<button class="icon back" data-back>← ${L('Gruppen', 'Groups')}</button>${fromGrey}
+  return `<button class="icon back" data-back>← ${L('Gruppen', 'Groups')}</button>
   <div class="card head"><h1 class="bigsym" tabindex="-1" aria-label="${L('Gruppe', 'Group')} ${esc(g.sym)}">${gsym(g)}</h1>
     <dl class="facts">
       <div><dt>${L('Kristallsystem', 'Crystal system')}</dt><dd class="withicon">${hicon(g.system)}${sysName(g.system)}</dd></div>
@@ -119,7 +121,7 @@ export function sheet(group: Group3D, magnetic: boolean): string {
     <div><h2 class="withicon">${hicon('voigt')}${L('Erzeugende Matrizen', 'Generating matrices')}</h2><div class="chips">${gens}</div>${mat}${gen ? `<p class="small muted">${genWords(gen)}</p>` : ''}</div>
   </div>
   <div class="card"><h2 class="withicon">${hicon('tensor')}${L('Tensoren dieser Gruppe: antippen für die Komponenten', 'Tensors of this group: tap for the components')}</h2>${overview(g, magnetic)}</div>
-  <div class="card"><div class="cardhead"><h2 class="tensorhead">${title}</h2><button class="goto" data-totensor>${hicon('tensor')}${L('Im Tensorbereich öffnen', 'Open in tensors')}<span aria-hidden="true">›</span></button></div>${chain(g, magnetic)}${representation(form, '', null)}${notes}</div>`;
+  <div class="card"><div class="cardhead"><h2 class="tensorhead">${title}</h2><button class="goto" data-totensor>${hicon('tensor')}${L('Im Tensorbereich öffnen', 'Open in tensors')}${magnetic ? '' : `: ${sym(greyOf(g.sym))}`}<span aria-hidden="true">›</span></button></div>${chain(g, magnetic)}${representation(form, '', null)}${notes}</div>`;
 }
 export const GENS: [string, string, string][] = [
   ['[1]', 'Identität', 'identity'],

@@ -37,14 +37,12 @@ export interface State {
   q: string;
   /** The list of effects is unfolded (phone). */
   fxOpen: boolean;
-  /** Grey group for which the sheet of its crystal class was opened. */
-  greyFrom: string | null;
 }
 
 export const S: State = {
   tab: 'classes', cls: '4mm', mag: "-3'm'", open: false,
   sel: { rank: 2, k: 0 }, msel: { rank: 2, k: 3 }, view: 'list', hideZero: true, gen: null,
-  mode: 'form', effect: 'me', tg: "-3'm'", form: { rank: 2, kind: 'P', tp: 'E', intr: 'General' }, q: '', fxOpen: false, greyFrom: null,
+  mode: 'form', effect: 'me', tg: "-3'm'", form: { rank: 2, kind: 'P', tp: 'E', intr: 'General' }, q: '', fxOpen: false,
 };
 
 export const formKey = (f: FormChoice = S.form): string => [f.rank, f.kind, f.tp, f.intr].join('.');

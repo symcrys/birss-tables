@@ -11,7 +11,7 @@ import { D } from './data.ts';
 import { initDots } from './dots.ts';
 import { FX, INTR } from './effects.ts';
 import type { Intr } from './effects.ts';
-import { groupList, groupsPage } from './groups.ts';
+import { greyOf, groupList, groupsPage } from './groups.ts';
 import { helpPage } from './help.ts';
 import { hicon } from './icons.ts';
 import { S, TAB_IDS, VIEWS, address, formKey, fromAddress } from './state.ts';
@@ -113,14 +113,14 @@ document.addEventListener('click', (e) => {
   let after: (() => void) | null = null;
   if (d.tab) {
     S.tab = TAB_IDS.find((k) => k === d.tab) ?? S.tab;
-    S.q = ''; S.open = false; S.gen = null; S.greyFrom = null;
+    S.q = ''; S.open = false; S.gen = null;
     // chosen from the menu of a narrow window: close it
     header.classList.remove('opened');
     find('#menu-button')?.setAttribute('aria-expanded', 'false');
     after = () => scrollTo(0, 0);
   } else if (d.group) {
     if (S.tab === 'magnetic') S.mag = d.group; else S.cls = d.group;
-    S.open = true; S.gen = null; S.greyFrom = null;
+    S.open = true; S.gen = null;
     // On a phone the sheet replaces the list: start at the top.
     if (narrow()) after = () => { scrollTo(0, 0); find('h1.bigsym')?.focus({ preventScroll: true }); };
   } else if (d.cell) {
@@ -144,7 +144,7 @@ document.addEventListener('click', (e) => {
   else if ('totensor' in d) {
     const magnetic = S.tab === 'magnetic';
     const sel = magnetic ? S.msel : S.sel;
-    S.tg = magnetic ? S.mag : S.cls;
+    S.tg = magnetic ? S.mag : greyOf(S.cls);
     S.mode = 'form';
     S.form = { rank: sel.rank, kind: (magnetic ? sel.k % 2 : sel.k) ? 'A' : 'P', tp: magnetic && sel.k >= 2 ? 'O' : 'E', intr: 'General' };
     S.tab = 'tensors'; after = toHeading;
@@ -152,9 +152,8 @@ document.addEventListener('click', (e) => {
     const key = S.mode === 'effect' ? FX.find((x) => x.id === S.effect)?.key ?? formKey() : formKey();
     const t = sheetTarget(d.goto, key);
     if (!t) return;
-    S.greyFrom = D.grey.some((x) => x.sym === d.goto) ? t.group : null;
-    if (t.tab === 'classes') { S.cls = t.group; S.sel = { rank: t.rank, k: t.k }; } else { S.mag = t.group; S.msel = { rank: t.rank, k: t.k }; }
-    S.tab = t.tab; S.q = ''; S.open = true; S.gen = null; after = toHeading;
+    S.mag = t.group; S.msel = { rank: t.rank, k: t.k };
+    S.tab = 'magnetic'; S.q = ''; S.open = true; S.gen = null; after = toHeading;
   } else if ('back' in d) {
     if ((history.state as { fromList?: boolean } | null)?.fromList) {
       // The list entry still names the earlier choice: keep the one made since.

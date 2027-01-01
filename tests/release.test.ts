@@ -26,7 +26,7 @@ test('service worker: the offline list covers every kind of file in public/', ()
   assert.ok(pattern, 'globPatterns in vite.config.ts');
   const extensions = (pattern[1] ?? '').split(',');
   for (const p of walk('public')) {
-    if (/public[\\/](_headers|licenses[\\/])/.test(p)) continue; // instructions to the host, licence texts
+    if (/public[\\/](_headers|_redirects|licenses[\\/])/.test(p)) continue; // instructions to the host, licence texts
     assert.ok(extensions.includes(p.split('.').pop() ?? ''), `not offline: ${p}`);
   }
 });

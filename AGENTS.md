@@ -48,6 +48,7 @@ organisation: [symcrys/.github](https://github.com/symcrys/.github).
 | a change of features, content or scope | [`PRODUCT.md`](PRODUCT.md) |
 | a change of the interface | [`DESIGN.md`](DESIGN.md) |
 | storage, links, anything loaded at runtime, hosting | [`SECURITY.md`](SECURITY.md) |
+| the hosting, the test address, workflows that upload | [`docs/cloudflare.md`](docs/cloudflare.md) |
 | handing over a change | [`docs/verification.md`](docs/verification.md) |
 | reviewing | [`REVIEW.md`](REVIEW.md) |
 
@@ -65,7 +66,8 @@ organisation: [symcrys/.github](https://github.com/symcrys/.github).
 - A change a user notices gets an entry in `CHANGELOG.md` under `[Unreleased]`.
 - The description of a pull request says what changes and why, what was verified and what not, and,
   under "Review", tier, last reviewed commit, findings and what was done about each.
-- Merging, releases, tags and publishing only on the maintainer's OK. Releases follow Semantic
+- Merging, releases, tags and publishing only on the maintainer's OK. Every merge to `main` goes to the
+  test address once CI has passed ([`docs/cloudflare.md`](docs/cloudflare.md)). Releases follow Semantic
   Versioning.
 
 ## Review
@@ -79,6 +81,6 @@ Actions (cost).
 | Tier | What | Check |
 |---|---|---|
 | Normal | everything not listed under thorough | review of the diff (`/code-review medium`) |
-| Thorough | tables and computed results (`tables/`, `tools/build-data.ts`, `src/data/`, `src/forms.ts`, `src/representation.ts`, `src/dots.ts`), statements about the subject, link addresses and storage (`src/state.ts`, `src/copy.ts`), rule files, `sw.ts`, `vite.config.ts`, `public/_headers`, workflows, releases, deleting or moving content | as normal, plus claims against their sources and the whole of `docs/verification.md` (`/code-review high`) |
+| Thorough | tables and computed results (`tables/`, `tools/build-data.ts`, `src/data/`, `src/forms.ts`, `src/representation.ts`, `src/dots.ts`), statements about the subject, link addresses and storage (`src/state.ts`, `src/copy.ts`), rule files, `sw.ts`, `vite.config.ts`, `public/_headers`, `public/_redirects`, `wrangler.jsonc`, `tools/wrangler/`, workflows, releases, deleting or moving content | as normal, plus claims against their sources and the whole of `docs/verification.md` (`/code-review high`) |
 
 When in doubt, thorough.

@@ -2,7 +2,8 @@
 
 Which components of a material tensor the symmetry of a crystal allows, after R. R. Birss, *Symmetry
 and Magnetism* (1966): the 32 crystal classes and the 122 magnetic point groups, tensors of rank 0 to
-4, in English and German. The app is in development and not yet published.
+4, in English and German. The app is in development and not yet published; the state of
+`main` goes to a test address ([`docs/cloudflare.md`](docs/cloudflare.md)).
 
 ## Structure
 
@@ -12,7 +13,8 @@ and Magnetism* (1966): the 32 crystal classes and the 122 magnetic point groups,
 | `tools/build-data.ts` | Builds `src/data/data.json` from `tables/` and compares every field with `symcrys` |
 | `src/` | The app in TypeScript: `state.ts` (state and address), `groups.ts` and `tensors.ts` (the areas), `forms.ts`, `representation.ts` and `dots.ts` (the views of a form), `help.ts`, `tips.ts` |
 | `css/`, `index.html` | Layout and styles; the shared ones come from `@symcrys/app-kit` |
-| `sw.ts`, `public/` | Offline use, manifest, icons, licences, headers |
+| `sw.ts`, `public/` | Offline use, manifest, icons, licences |
+| `wrangler.jsonc`, `tools/wrangler/`, `public/_headers`, `public/_redirects` | Delivery ([`docs/cloudflare.md`](docs/cloudflare.md)) |
 | `tools/check-build.ts` | Checks that the offline list holds every built file |
 | `tests/` | Tests of data, state, rendering, texts and release files |
 

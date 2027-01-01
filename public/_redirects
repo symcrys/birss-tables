@@ -1,0 +1,3 @@
+# Cloudflare: paths as the visitor sees them. Without the slash the relative addresses of the app would miss the path.
+/birss-tables /birss-tables/ 301
+/birss-tables/ /birss-tables/index.html 200

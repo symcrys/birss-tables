@@ -93,6 +93,21 @@ export async function renderTests(): Promise<void> {
     clean(helpPage(), 'help');
   });
 
+  test('symbols in parentheses: a note under every list that shows them, and its place in the help', () => {
+    const marked = (html: string) => html.includes('data-help="rotated"');
+    S.q = '';
+    assert.ok(marked(groupList(D.magnetic, '')));
+    assert.ok(!marked(groupList(D.classical, '')));
+    S.q = '2mm';
+    assert.ok(!marked(groupList(D.classical, '')));
+    S.q = "4'mm'";
+    assert.ok(!marked(groupList(D.magnetic, '')));
+    S.q = '';
+    S.mode = 'form'; S.form = { rank: 2, kind: 'P', tp: 'E', intr: 'General' };
+    assert.ok(marked(tensorsPage()));
+    assert.ok(helpPage().includes('data-sec="rotated"'));
+  });
+
   test('search: Hermann-Mauguin, Schoenflies, Shubnikov, underscore for time reversal, m-3', () => {
     for (const [q, sym] of [['4mm', '4mm'], ['D4h', '4/mmm'], ['4_mm_', "4'mm'"], ['m-3', 'm3']] as const) {
       S.q = q;

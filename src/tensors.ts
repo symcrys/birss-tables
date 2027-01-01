@@ -6,7 +6,7 @@ import type { GreyGroup, MagneticGroup, System } from './types.ts';
 import { D } from './data.ts';
 import { FX, INTR, TOPICS, groups122, indexSymmetry, quantities } from './effects.ts';
 import { formFromIndex } from './forms.ts';
-import { SYSTEMS, kindName, sysName } from './groups.ts';
+import { SYSTEMS, bracketNote, kindName, sysName } from './groups.ts';
 import { hicon } from './icons.ts';
 import { representation } from './representation.ts';
 import { S, formKey } from './state.ts';
@@ -70,7 +70,7 @@ export function tensorsPage(): string {
     <div class="card" id="result"><div class="bar">${L('Gruppe', 'Group')} ${sheetTarget(g.sym, key) ? `<button class="goto" data-goto="${esc(g.sym)}" title="${L('Zum Blatt der Gruppe', 'To the page of the group')}"><span class="bigsym">${gsym(g)}</span><span aria-hidden="true">›</span></button>` : `<span class="bigsym">${gsym(g)}</span>`}
       <span class="badge withicon">${hicon(form.n ? 'check' : 'vanish')}${form.n ? L('erlaubt', 'allowed') : L('verboten', 'forbidden')}</span></div>${representation(form, fx ? fx.base : 'T', fx)}</div>
     <div class="card"><h2 class="withicon">${hicon('kinds')}${L(`Welche Gruppen erlauben das? ${nAllowed} von 122`, `Which groups allow it? ${nAllowed} of 122`)}</h2>
-      <p class="small muted">${L('Antippen wählt die Gruppe. Gestrichelt: der Tensor verschwindet. Heller Grund: erlaubt. Kräftig ausgefüllt: erlaubt mit derselben Form wie bei der gewählten Gruppe. Doppelter Rand: gewählte Gruppe.', 'Tap to choose the group. Dashed: the tensor vanishes. Light fill: allowed. Strong fill: allowed with the same form as for the chosen group. Double border: chosen group.')}</p>${who}</div>
+      <p class="small muted">${L('Antippen wählt die Gruppe. Gestrichelt: der Tensor verschwindet. Heller Grund: erlaubt. Kräftig ausgefüllt: erlaubt mit derselben Form wie bei der gewählten Gruppe. Doppelter Rand: gewählte Gruppe.', 'Tap to choose the group. Dashed: the tensor vanishes. Light fill: allowed. Strong fill: allowed with the same form as for the chosen group. Double border: chosen group.')}</p>${who}${bracketNote()}</div>
   </section></div>`;
 }
 

@@ -210,9 +210,9 @@ a.box:hover { border-color: var(--on); }
 .toc p:first-child { margin-top: 0; }
 .toc button { display: flex; align-items: center; gap: 9px; border: 0; background: none; text-align: left; padding: 6px 8px; min-height: 36px; border-radius: 7px; line-height: 1.3; }
 .toc button:hover { background: var(--set); }
-.sheet > .card[id^="help-"] { scroll-margin-top: calc(var(--header) + 10px); }
+.sheet > .card[id^="help-"], .help h3[data-sec] { scroll-margin-top: calc(var(--header) + 10px); }
 @media (max-width: 760px) { .help { padding: 14px; } }
-@media (max-width: 479px) { .sheet > .card[id^="help-"] { scroll-margin-top: 96px; } }
+@media (max-width: 479px) { .sheet > .card[id^="help-"], .help h3[data-sec] { scroll-margin-top: 96px; } }
 
 /* Icons beside labels */
 .hicon .solid { fill: currentColor; }
@@ -237,7 +237,7 @@ span.chip[data-tip] { cursor: help; }
 #tip { position: fixed; z-index: 20; width: max-content; max-width: min(300px, calc(100vw - 16px)); background: var(--card); color: var(--ink);
   border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); padding: 9px 12px; font-size: 13px; line-height: 1.45; }
 #tip p { margin: 0; }
-#tip .more { border: 0; background: none; padding: 6px 0 0; color: var(--link); text-decoration: underline; font-size: 13px; }
+#tip .more, .brackets .more { border: 0; background: none; padding: 6px 0 0; color: var(--link); text-decoration: underline; font-size: 13px; }
 /* narrow windows: the areas without their icons; on a phone smaller, and they may wrap */
 @media (max-width: 1099px) { .header .tabs button .hicon { display: none; } }
 @media (max-width: 479px) { .header .tabs button { padding-inline: 7px; font-size: 13px; } }

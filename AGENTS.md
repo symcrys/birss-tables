@@ -67,8 +67,8 @@ organisation: [symcrys/.github](https://github.com/symcrys/.github).
 - The description of a pull request says what changes and why, what was verified and what not, and,
   under "Review", tier, last reviewed commit, findings and what was done about each.
 - Merging, releases, tags and publishing only on the maintainer's OK. Every merge to `main` goes to the
-  test address once CI has passed ([`docs/cloudflare.md`](docs/cloudflare.md)). Releases follow Semantic
-  Versioning.
+  test address once CI has passed, the live site changes only with a release tag
+  ([`docs/cloudflare.md`](docs/cloudflare.md)). Releases follow Semantic Versioning.
 
 ## Review
 

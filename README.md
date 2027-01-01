@@ -48,6 +48,26 @@ The hash names what is shown. A group is written as its symbol with an apostroph
 
 `?lang=de` opens the German version.
 
+## Versions and releases
+
+The app follows [Semantic Versioning](https://semver.org/); changes are listed in the [CHANGELOG](CHANGELOG.md). The live
+site changes only with a release:
+
+1. Release pull request: raise the version in `src/version.ts` and `package.json` (then `npm install`, so that
+   `package-lock.json` follows); in `CITATION.cff` set version and date (the file comes with the first release); in
+   `CHANGELOG.md` move the entries under `## [Unreleased]` under a new heading `## [x.y.z] - YYYY-MM-DD`. With the
+   first release also the introduction above, which says that the app is not yet published.
+2. After the merge, set the tag on the latest state of `main`:
+   ```bash
+   git fetch && git log --oneline -1 origin/main     # is this the release pull request?
+   git -c user.email=6277652+manganite@users.noreply.github.com tag -a vX.Y.Z -m "vX.Y.Z" origin/main
+   git push origin vX.Y.Z
+   ```
+
+The tag starts two workflows: `release.yml` creates the GitHub release with the notes from the changelog, `deploy.yml`
+checks the state and, after approval, publishes it at symcrys.org/birss-tables/
+([`docs/cloudflare.md`](docs/cloudflare.md), “Live site”).
+
 ## Licence
 
 MIT ([`LICENSE`](LICENSE)). The licences of the fonts, of `app-kit` and of KaTeX are in

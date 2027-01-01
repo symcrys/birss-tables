@@ -400,5 +400,5 @@ export function helpPage(): string {
       i += 1;
     }
   }
-  return `<div class="split open helppage"><aside class="card side"><nav class="toc" aria-label="${L('Inhalt', 'Contents')}">${nav}</nav></aside><section class="sheet"><div class="helphead"><h1>${L('Hilfe', 'Help')}</h1><p>${L('Was die App zeigt, wie man die Tabellen liest und was dahinter steht.', 'What the app shows, how to read the tables and what is behind them.')}</p></div>${body}<p class="muted small">${L('Entwurf der Hilfe, fachlich noch nicht freigegeben.', 'Draft of the help, subject matter not yet approved.')}</p></section></div>`;
+  return `<div class="split open helppage"><aside class="card side"><nav class="toc" aria-label="${L('Inhalt', 'Contents')}">${nav}</nav></aside><section class="sheet"><div class="helphead"><h1>${L('Hilfe', 'Help')}</h1><p>${L('Was die App zeigt, wie man die Tabellen liest und was dahinter steht.', 'What the app shows, how to read the tables and what is behind them.')}</p></div>${body}</section></div>`;
 }

@@ -37,7 +37,6 @@ export interface State {
   q: string;
   /** The list of effects is unfolded (phone). */
   fxOpen: boolean;
-  /** Grey group for which the sheet of its crystal class was opened. */
 }
 
 export const S: State = {

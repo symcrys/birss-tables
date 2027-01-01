@@ -36,7 +36,7 @@ export function groupList(list: readonly Group3D[], current: string): string {
     html += '</div>';
   }
   const greys = q && list === D.magnetic ? D.grey.filter((g) => norm(g.sym).includes(q) && q.includes("1'")) : [];
-  if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: graue Gruppe. Sie hat hier kein eigenes Blatt; ihre Tensoren zeigt der Tensorbereich.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey group. It has no page of its own here; the tensor area shows its tensors.`)}</p>`;
+  if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: grau. Graue Gruppen haben hier kein eigenes Blatt; ihre Tensoren zeigt der Tensorbereich.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey. Grey groups have no page of their own here; the tensor area shows their tensors.`)}</p>`;
   return html || `<p class="muted small">${L('Nichts gefunden. Zeitumkehr wird als \' geschrieben, zum Beispiel 4\'mm\'.', 'Nothing found. Time reversal is written as \', for example 4\'mm\'.')}</p>`;
 }
 

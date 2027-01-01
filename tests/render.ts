@@ -7,11 +7,11 @@ export async function renderTests(): Promise<void> {
   const { D } = await import('../src/data.ts');
   const { EQ, FX } = await import('../src/effects.ts');
   const { cellForm, formFromIndex } = await import('../src/forms.ts');
-  const { groupList, sheet } = await import('../src/groups.ts');
+  const { greyOf, groupList, sheet } = await import('../src/groups.ts');
   const { helpPage } = await import('../src/help.ts');
   const { representation } = await import('../src/representation.ts');
   const { S, VIEWS, formKey } = await import('../src/state.ts');
-  const { tensorsPage } = await import('../src/tensors.ts');
+  const { sheetTarget, tensorsPage } = await import('../src/tensors.ts');
   const { opWords } = await import('../src/tips.ts');
 
   /** Nothing that only a mistake writes into the page. */
@@ -31,6 +31,13 @@ export async function renderTests(): Promise<void> {
       }
     }
     S.gen = null;
+  });
+
+  test('crystal classes and magnetic groups stay apart', () => {
+    for (const g of D.classical) assert.ok(D.grey.some((x) => x.sym === greyOf(g.sym)), g.sym);
+    for (const g of D.grey) assert.equal(sheetTarget(g.sym, '2.P.E.General'), null, g.sym);
+    for (const g of D.magnetic) assert.deepEqual(sheetTarget(g.sym, '3.A.O.General'), { group: g.sym, rank: 3, k: 3 });
+    assert.deepEqual(sheetTarget('32', '2.P.E.General'), { group: '32', rank: 2, k: 0 });
   });
 
   test('every form of the fields and of the tensor area in every representation', () => {

@@ -15,9 +15,9 @@ import { L, esc, narrow, tex } from './text.ts';
 import { term } from './tips.ts';
 
 export function otherWay(g: MagneticGroup | GreyGroup, key: string): string {
-  if (!('sub' in g) || !g.sub) return '';
+  if (!('sub' in g) || !g.sub || !g.subClass) return '';
   const n = (s: string) => formFromIndex(D.tensor[s]?.[key] ?? -1, +key.slice(0, 1)).n;
-  const a = n(g.sym), b = n(g.sub);
+  const a = n(g.sym), b = n(g.subClass);
   return a === b ? '' : ' ' + L(`Für ${sym(g.sym)} ergäbe die Regel mit der klassischen Untergruppe ${tex(symTex(g.sub))} ${b} statt ${a} unabhängige Komponenten.`, `For ${sym(g.sym)} the rule with the classical subgroup ${tex(symTex(g.sub))} would give ${b} instead of ${a} independent components.`);
 }
 export function tensorsPage(): string {

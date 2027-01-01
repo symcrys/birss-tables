@@ -197,10 +197,10 @@ const SIGMA: Matrix[] = [
   [[0, 1, 0], [0, 0, 1], [1, 0, 0]],
 ];
 const mul = (a: Matrix, b: Matrix): Matrix => a.map((r) => b[0]!.map((_, j) => r.reduce((x, v, k) => x + v * b[k]![j]!, 0)));
-const close = (a: Matrix, b: Matrix) => a.every((r, i) => r.every((v, j) => Math.abs(v - b[i]![j]!) < 1e-6));
+export const close = (a: Matrix, b: Matrix) => a.every((r, i) => r.every((v, j) => Math.abs(v - b[i]![j]!) < 1e-6));
 
 interface Operation { M: Matrix; tr: boolean }
-function closure(gens: Generator[]): Operation[] {
+export function closure(gens: Generator[]): Operation[] {
   const G: Operation[] = [{ M: diag(1, 1, 1), tr: false }];
   for (let i = 0; i < G.length; i++) {
     for (const { n, tr } of gens) {
@@ -225,7 +225,7 @@ const unprime = (x: string) => {
 };
 
 type Classical = Omit<ClassicalGroup, 'cells'> & { letters: string[] };
-type Magnetic = Omit<MagneticGroup, 'cells'> & { cellsTable7: string[] };
+type Magnetic = Omit<MagneticGroup, 'cells' | 'subClass'> & { cellsTable7: string[] };
 
 function readGroups() {
   const body = (file: string) => rows(file).filter((r) => r[0] !== 'System');
@@ -279,6 +279,8 @@ function readGroups() {
   }
   // Table 7 prints A = -6m2 for -6m'2'; its own entries need the turned setting.
   magnetic.find((g) => g.sym === "-6m'2'")!.A = '(-62m)';
+  // Table 6 prints the subgroup -6m2 for 6'/mm'm; its generators there, and A in Table 7, give the turned setting.
+  magnetic.find((g) => g.sym === "6'/mm'm")!.sub = '(-62m)';
 
   const grey = t3.map((r) => {
     const c = classical.get(r[1]!)!;
@@ -470,7 +472,8 @@ export function buildData(): { data: Data; report: Report } {
       axes: g.axes, cells: classicalCells[i]!,
     })),
     magnetic: magnetic.map((g, i) => ({
-      sym: g.sym, sym7: g.sym7, system: g.system, shub: g.shub, schoen: g.schoen, sub: g.sub, parent: g.parent, A: g.A, B: g.B,
+      sym: g.sym, sym7: g.sym7, system: g.system, shub: g.shub, schoen: g.schoen, sub: g.sub,
+      subClass: g.sub && (ALT[plain(g.sub)] ?? g.sub), parent: g.parent, A: g.A, B: g.B,
       ops: g.ops, order: g.order, gens: g.gens, axes: g.axes, cells: magneticCells[i]!,
     })),
     grey: grey.map((g) => ({ sym: g.sym, system: g.system, parent: g.parent })),

@@ -37,8 +37,10 @@ export interface ClassicalGroup extends Group { full: string }
 export interface MagneticGroup extends Group {
   /** Symbol as in Table 7: in parentheses if the group is turned against its crystal class. */
   sym7: string;
-  /** Classical subgroup; null for the 32 colourless groups. */
+  /** Classical subgroup, in parentheses if it is turned against its crystal class; null for the 32 colourless groups. */
   sub: string | null;
+  /** Crystal class of the classical subgroup. */
+  subClass: string | null;
   /** Crystal class. */
   parent: string;
   /** Associated classical groups. */

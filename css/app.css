@@ -212,7 +212,7 @@ a.box:hover { border-color: var(--on); }
 .toc button:hover { background: var(--set); }
 .sheet > .card[id^="help-"], .help h3[data-sec] { scroll-margin-top: calc(var(--header) + 10px); }
 @media (max-width: 760px) { .help { padding: 14px; } }
-@media (max-width: 479px) { .sheet > .card[id^="help-"], .help h3[data-sec] { scroll-margin-top: 96px; } }
+@media (max-width: 479px) { .sheet > .card[id^="help-"] { scroll-margin-top: 96px; } .help h3[data-sec] { scroll-margin-top: 112px; } }
 
 /* Icons beside labels */
 .hicon .solid { fill: currentColor; }
@@ -280,4 +280,5 @@ h1.bigsym { margin: 0; font-weight: 400; }
   .term { padding: 8px 0; }
   .seg button, .fx { min-height: 36px; }
   .bar label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+  .brackets .more { min-height: 32px; }
 }

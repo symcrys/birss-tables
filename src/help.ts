@@ -115,8 +115,8 @@ export function helpPage(): string {
       [sym("(2'm'm)"), sym('mm2'), L(`zweizählige Achse längs ${tex('x')} statt ${tex('z')}`, `twofold axis along ${tex('x')} instead of ${tex('z')}`)],
       [sym("(-4'm2')"), sym('-42m'), L(`um ${tex('45^\\circ')} um ${tex('z')} gedreht`, `turned ${tex('45^\\circ')} about ${tex('z')}`)],
       [sym("(-6'2m')"), sym('-6m2'), L(`um ${tex('30^\\circ')} um ${tex('z')} gedreht`, `turned ${tex('30^\\circ')} about ${tex('z')}`)]])
-    + example(`In ${sym('-42m')} liegen zweizählige Achsen längs ${tex('x')} und ${tex('y')}, die Spiegelebenen stehen senkrecht zu den Diagonalen. In ${sym("(-4'm2')")} ist es umgekehrt.`,
-      `In ${sym('-42m')}, twofold axes lie along ${tex('x')} and ${tex('y')}, and the mirror planes are perpendicular to the diagonals. In ${sym("(-4'm2')")} it is the other way round.`)
+    + example(`In ${sym('-42m')} liegen zweizählige Achsen längs ${tex('x')} und ${tex('y')}, die Spiegelebenen stehen senkrecht zu den Diagonalen. In ${sym("(-4'm2')")} ist es umgekehrt, und die zweizähligen Achsen sind mit Zeitumkehr kombiniert.`,
+      `In ${sym('-42m')}, twofold axes lie along ${tex('x')} and ${tex('y')}, and the mirror planes are perpendicular to the diagonals. In ${sym("(-4'm2')")} it is the other way round, and the twofold axes are combined with time reversal.`)
     + p(`Dafür steht bei allen dreien die klassische Untergruppe (${sym('m')}, ${sym('mm2')}, ${sym('32')}) in ihrer üblichen Aufstellung. Auch bei klassischen Untergruppen und den zugehörigen Gruppen A und B kommen Klammern vor, mit derselben Bedeutung.`,
       `In return, the classical subgroup of all three (${sym('m')}, ${sym('mm2')}, ${sym('32')}) is in its usual setting. Parentheses also occur around classical subgroups and the associated groups A and B, with the same meaning.`)
     + p(`Eine Klammer um eine <b>Formklasse</b> heisst: Die Form gilt in gedrehten Achsen. Die Formklasse nennt ihre Komponenten dann in eigenen Achsen ${tex("x',y',z'")}; ändert die Drehung etwas an den Komponenten, steht die Lage dieser Achsen am Ende des Wegs über den Komponenten.`,

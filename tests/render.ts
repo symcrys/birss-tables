@@ -105,6 +105,10 @@ export async function renderTests(): Promise<void> {
     S.q = '';
     S.mode = 'form'; S.form = { rank: 2, kind: 'P', tp: 'E', intr: 'General' };
     assert.ok(marked(tensorsPage()));
+    // also on the sheets on which only the classical subgroup, A or B has parentheses
+    const onSheet = D.magnetic.filter((g) => marked(sheet(g, true))).map((g) => g.sym).sort();
+    assert.deepEqual(onSheet, D.magnetic.filter((g) => [g.sym7, g.sub, g.A, g.B].some((s) => s?.startsWith('('))).map((g) => g.sym).sort());
+    assert.equal(onSheet.length, 11);
     assert.ok(helpPage().includes('data-sec="rotated"'));
   });
 

@@ -93,6 +93,12 @@ export async function renderTests(): Promise<void> {
     clean(helpPage(), 'help');
   });
 
+  test('every tooltip leads to a place that the help has', async () => {
+    const { TIPS } = await import('../src/tips.ts');
+    const help = helpPage();
+    for (const [key, [, , section]] of Object.entries(TIPS)) assert.ok(help.includes(`data-sec="${section}"`), `${key}: ${section}`);
+  });
+
   test('symbols in parentheses: a note under every list that shows them, and its place in the help', () => {
     const marked = (html: string) => html.includes('data-help="rotated"');
     S.q = '';

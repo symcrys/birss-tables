@@ -7,11 +7,11 @@ Notation:
 - Minus signs in the symbols denote barred symmetry elements (roto-inversions), as in the book's
   original notation, e.g. `-3_z`, `-4_z`, `-6_z`, `-2_z` (= mirror perpendicular to z), `-1` (= inversion).
 - `±` denotes a "plus or minus" pair of symmetry operations and is preferred over the book's `+/-`
-  notation (see `conventions-reference.md`). `±n_z` = the pair of proper n-fold rotations about z
+  notation. `±n_z` = the pair of proper n-fold rotations about z
   (e.g. `±3_z` = the two non-identity rotations of a 3-fold axis); `±-n_z` = the pair of n-fold
   roto-inversions about z (e.g. `±-4_z`, `±-6_z`, `±-3_z`).
 - The generating matrices are written as `σ(N)`, referring to a shared pool of named
-  matrices defined in `conventions-reference.md` (the book's "sigma" notation, σ^(N));
+  matrices listed in [`README.md`](README.md#generating-matrices) (the book's "sigma" notation, σ^(N));
   this is the same `σ(N)`/`σ'(N)` notation used in Table 6.
 - The symbol ⊥ in the symmetry operations (e.g. `3(2⊥)`) denotes 2-fold axes/mirrors perpendicular to
   the principal axis, used for the trigonal and hexagonal classes which have a single principal axis.
@@ -32,9 +32,8 @@ groups and is referenced by the other tables:
   (`±`, `⊥`, `n(m)`, diagonal-axis labels) defined here.
 - **Table 4a** uses these same 32 point-group symbols as its row keys, assigning each
   one a set of tensor-symbol classes used by Tables 4b-4f.
-- **`conventions-reference.md`** uses the generating matrices `σ(N)` from this table's
-  last column as the input to the systematic tensor-form-derivation procedure (§5),
-  whose pre-computed results are Tables 4b-4f.
+- **Tables 4c-4f** contain the tensor forms of rank 1 to 4 that follow from the generating matrices
+  `σ(N)` in this table's last column (printed p. 55); Table 4b adds rank 0.
 
 | System | Intl. abbreviated | Full | Schoenflies | Shubnikov | Symmetry operations | Number | Generating matrices |
 |---|---|---|---|---|---|---:|---|
@@ -80,3 +79,5 @@ groups and is referenced by the other tables:
   groups.
 - **2026-06-17** (`0e05601`): Fixed a Schoenflies symbol typo for `-1`: C<sub>1</sub>(S<sub>2</sub>)
   → C<sub>i</sub>(S<sub>2</sub>) (the subscript "i" had been misread as "1" during OCR).
+- **2027-01-01**: References to `conventions-reference.md` replaced; that file is not part of this repository
+  any more. No data change.

@@ -21,7 +21,8 @@ export function mathText(node: MathNode): string {
     case 'mfrac': return `${group(first)}/${group(second)}`;
     case 'msqrt': return `√${group(parts.map(mathText).join(''))}`;
     case 'msub': return `${first}_${second}`;
-    case 'msup': return `${first}^${second}`;
+    case 'msup': // primes and degrees are written without “^”
+      return second === '∘' ? `${first}°` : /^[′″]+$/.test(second) ? `${first}${second}` : `${first}^${second}`;
     case 'msubsup': return `${first}_${second}^${third}`;
     case 'mover': return second === '‾' || second === 'ˉ' ? `-${first}` : `${first}${second}`;
     case 'munder': return `${first}'`;

@@ -44,5 +44,6 @@ test('copied formulas keep the reading order', () => {
   assert.equal(mathText(mathml('C_{xyxy}=\\tfrac12 C_{xxxx}-\\tfrac12 C_{xxyy}')), 'C_xyxy=1/2C_xxxx−1/2C_xxyy');
   assert.equal(mathText(mathml('\\begin{aligned}P_x &= 2d_{xxz}T_{zx}\\\\P_y &= 0\\end{aligned}')), 'P_x =2d_xxzT_zx\nP_y =0');
   assert.equal(mathText(mathml('\\begin{pmatrix}-\\tfrac12&\\tfrac{\\sqrt3}{2}\\\\0&1\\end{pmatrix}')), '(−1/2 √3/2\n0 1)');
+  assert.equal(mathText(mathml("x' = 120^\\circ")), 'x′=120°');
   assert.equal(mathText(mathml('\\bar{3}\\,\\underline{m}')), "-3 m'");
 });

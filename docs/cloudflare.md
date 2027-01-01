@@ -22,17 +22,21 @@ know the path: `assets.base_path` puts it there, `public/_redirects` leads the f
 Needed beforehand: the test address of the plane groups app is set up, which brings the DNS record.
 
 1. `main` has to be protected by the [ruleset](https://github.com/symcrys/birss-tables/settings/rules) “protect main”
-   ([`rulesets/app.json`](https://github.com/symcrys/.github/blob/main/rulesets/app.json) of the organisation). A
-   change of the workflow that reads the key then has to go through a pull request and pass the checks. It does not
-   keep the key from people with write access, who can merge their own pull request.
-2. Create the worker: [Cloudflare, Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages),
-   **Create application**, **Start with Hello World!**, **Get started**, name `birss-tables-test`,
-   **Deploy**. The first upload switches the `workers.dev` address of the example off and replaces the example.
+   ([`rulesets/app.json`](https://github.com/symcrys/.github/blob/main/rulesets/app.json) of the organisation) and
+   that ruleset has to require the checks: under **Require status checks to pass** it lists `test`, `Analyze
+   (actions)` and `Analyze (javascript-typescript)`. A change of the workflow that reads the key then has to go
+   through a pull request and pass the checks. It does not keep the key from people with write access, who can merge
+   their own pull request.
+2. Create the worker, because a key for single workers can only name one that exists: [Cloudflare, Workers &
+   Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages), **Create application**, **Start with Hello
+   World!**, **Get started**, name `birss-tables-test`, **Deploy**. The first upload switches the `workers.dev`
+   address of the example off and replaces the example.
 3. Create the key: [Cloudflare, Account API tokens](https://dash.cloudflare.com/?to=/:account/settings/api-tokens),
    **Create token**, **Start from scratch**, with two policies: scope **Specified Workers**, the worker
    `birss-tables-test`, role **Editor**; and scope **Specified Domains**, `symcrys.org`, permission
    **Workers Routes** with write access. With it the job can change this worker and the routes of this domain, nothing
-   else. Copy the key shown; it appears only once.
+   else. The routes cover the whole domain, so a leaked key could also put this worker in front of the other apps.
+   Copy the key shown; it appears only once.
 4. [GitHub, environments of the repository](https://github.com/symcrys/birss-tables/settings/environments):
    open the environment `test` or create it with **New environment**. Under **Deployment branches and tags** choose
    **Selected branches and tags**, then **Add deployment branch or tag rule**, as type **Branch**, `main`,
@@ -42,7 +46,7 @@ Needed beforehand: the test address of the plane groups app is set up, which bri
    - `CLOUDFLARE_ACCOUNT_ID`: the account ID
      ([how to find it](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/))
 
-   Paste both without a line break at the end, otherwise Wrangler fails.
+   Paste the account ID without a line break at the end, otherwise Wrangler fails.
 
 The next run of CI on `main` uploads the app. If `main` already holds the state to upload: under **Actions** open the
 last run of **CI** on `main`, **Re-run all jobs**. Without the key the checks still run; the upload job only reports a

@@ -73,7 +73,7 @@ and lists the misprints of the book that are corrected here. Terms with a dotted
 ### In the browser
 
 **https://symcrys.org/birss-tables/** in a current browser; no installation is needed. The address names the group and
-the tensor shown, so that a view can be bookmarked or linked.
+the tensor shown, so that they can be bookmarked or linked.
 
 ### As a web app on the home screen
 
@@ -105,7 +105,7 @@ Then open the address shown (usually **http://localhost:5173**) in the browser.
 
 The app starts in English; the button in the header switches to German, under the same address. `?lang=de` or `?lang=en`
 before the `#` chooses the language with the link. The app follows the light or dark setting of the device; the button
-beside the language button switches it. Both choices stay saved in the browser.
+beside the language button switches it. The choices stay saved in the browser.
 
 ## Link addresses
 
@@ -126,11 +126,13 @@ development the addresses may change; a change is listed in the changelog.
 
 ## Conventions
 
-- Axes, designations and group symbols follow Birss: time reversal is an underline; a copied symbol carries an
+- Axes, designations and group symbols follow Birss; the symbols of the grey groups, which its tables do not list, are
+  those of the class with 1′. Time reversal is an underline; a copied symbol carries an
   apostrophe instead.
-- x, y and z are orthogonal axes fixed in the crystal: z along the principal axis, y along a 2-fold axis or mirror normal
-  if there is one; in monoclinic crystals the symmetry direction is z. International Tables partly choose other axes;
-  the help compares both.
+- x, y and z are orthogonal axes fixed in the crystal. Tetragonal, trigonal and hexagonal: z along the principal axis, y
+  along a 2-fold axis or mirror normal if there is one. Monoclinic: z along the symmetry direction. Orthorhombic: along
+  the 2-fold axes or mirror normals. Cubic: along the cube edges. Groups in parentheses are described in turned axes.
+  International Tables partly choose other axes; the help compares both.
 - The entries of matrices are the tensor components themselves, without factors of 2.
 
 ## Development
@@ -140,14 +142,14 @@ development the addresses may change; a change is listed in the changelog.
 | Path | Contents |
 |---|---|
 | `tables/` | Tables of the book, transcribed ([`tables/README.md`](tables/README.md)) |
-| `tools/build-data.ts` | Builds `src/data/data.json` from `tables/` and compares every field with `symcrys` |
+| `tools/build-data.ts` | Builds `src/data/data.json` from `tables/` and compares the tensor forms of every group with `symcrys` |
 | `src/` | The app in TypeScript: `state.ts` (state and address), `groups.ts` and `tensors.ts` (the areas), `forms.ts`, `representation.ts` and `dots.ts` (the views of a form), `effects.ts` (the effects), `help.ts`, `tips.ts` |
 | `css/`, `index.html` | Layout and styles; the shared ones come from `@symcrys/app-kit` |
 | `sw.ts`, `public/` | Offline use, manifest, icons, licences |
 | `wrangler.jsonc`, `tools/wrangler/`, `public/_headers`, `public/_redirects` | Delivery ([`docs/cloudflare.md`](docs/cloudflare.md)) |
 | `tools/check-build.ts` | Checks that the offline list holds every built file |
 | `tools/readme-images.ts`, `docs/screenshot.png`, `docs/readme/` | Pictures of this README, each a view of the app; renewed with `npm run readme-images` |
-| `docs/social-preview.png` | Picture for the repository on GitHub (Settings, Social preview) |
+| `docs/social-preview.png` | Picture for the repository on GitHub (Settings, Social preview), composed by hand from drawings of the app |
 | `tests/` | Tests of data, state, rendering, texts and release files |
 
 ### Shared basis
@@ -190,8 +192,8 @@ checks the state and, after approval, publishes it at symcrys.org/birss-tables/
 
 ## Basis and sources
 
-- R. R. Birss: *Symmetry and Magnetism*, 2nd ed., North-Holland, Amsterdam 1966: tables, designations and axes. Every field
-  of the transcribed tables is compared with an independent calculation by symcrys.
+- R. R. Birss: *Symmetry and Magnetism*, 2nd ed., North-Holland, Amsterdam 1966: tables, designations and axes. The
+  tensor forms that the tables give for the groups are compared with an independent calculation by symcrys.
 - International Tables for Crystallography, Vol. D: reference for comparisons and for the dot diagrams.
 
 The help names further reading.

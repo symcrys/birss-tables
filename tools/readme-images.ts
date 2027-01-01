@@ -47,16 +47,14 @@ try {
     if (f.view) await page.click(`[data-view="${f.view}"]`);
     await page.mouse.move(0, 0);
     await page.waitForTimeout(400);
+    if (errors.length) throw new Error(`${f.file}: ${errors.join('; ')}`);
     const path = join(ROOT, f.file);
     mkdirSync(dirname(path), { recursive: true });
     const box = f.crop ? await page.locator(f.crop).first().boundingBox() : { x: 0, y: 0, width: WIDTH, height: HEIGHT };
-    if (!box) errors.push(`${f.crop} not visible`);
-    else {
-      const clip = { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, f.height ?? box.height) };
-      await page.screenshot({ path, clip, fullPage: true, animations: 'disabled' });
-    }
+    if (!box) throw new Error(`${f.file}: ${f.crop} not visible`);
+    const clip = { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, f.height ?? box.height) };
+    await page.screenshot({ path, clip, fullPage: true, animations: 'disabled' });
     await page.close();
-    if (errors.length) throw new Error(`${f.file}: ${errors.join('; ')}`);
     console.log(f.file);
   }
 } finally {

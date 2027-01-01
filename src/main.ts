@@ -17,7 +17,7 @@ import { hicon } from './icons.ts';
 import { S, TAB_IDS, VIEWS, address, formKey, fromAddress } from './state.ts';
 import type { Tab, View } from './state.ts';
 import { sheetTarget, tensorsPage } from './tensors.ts';
-import { narrow } from './text.ts';
+import { NARROW, narrow } from './text.ts';
 import { initTips } from './tips.ts';
 import { VERSION } from './version.ts';
 
@@ -58,6 +58,14 @@ function revealCurrent(): void {
   if (!side || !current || narrow()) return;
   const a = side.getBoundingClientRect(), b = current.getBoundingClientRect();
   if (b.top < a.top + 40 || b.bottom > a.bottom) side.scrollTop += b.top - a.top - side.clientHeight / 2;
+}
+
+// The button that led away is gone after the area is drawn again: put the focus where one continues.
+const focusChosen = (): void => find('#glist .g[aria-current="true"]')?.focus({ preventScroll: true });
+function toHeading(): void {
+  scrollTo(0, 0);
+  const heading = find('.sheet h1');
+  if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
 }
 
 // A new entry of the history only when the area changes, or when a group sheet is opened on a phone.
@@ -139,23 +147,24 @@ document.addEventListener('click', (e) => {
     S.tg = magnetic ? S.mag : S.cls;
     S.mode = 'form';
     S.form = { rank: sel.rank, kind: (magnetic ? sel.k % 2 : sel.k) ? 'A' : 'P', tp: magnetic && sel.k >= 2 ? 'O' : 'E', intr: 'General' };
-    S.tab = 'tensors'; after = () => scrollTo(0, 0);
+    S.tab = 'tensors'; after = toHeading;
   } else if (d.goto) {
     const key = S.mode === 'effect' ? FX.find((x) => x.id === S.effect)?.key ?? formKey() : formKey();
     const t = sheetTarget(d.goto, key);
     if (!t) return;
     S.greyFrom = D.grey.some((x) => x.sym === d.goto) ? t.group : null;
     if (t.tab === 'classes') { S.cls = t.group; S.sel = { rank: t.rank, k: t.k }; } else { S.mag = t.group; S.msel = { rank: t.rank, k: t.k }; }
-    S.tab = t.tab; S.q = ''; S.open = true; S.gen = null; after = () => scrollTo(0, 0);
+    S.tab = t.tab; S.q = ''; S.open = true; S.gen = null; after = toHeading;
   } else if ('back' in d) {
     if ((history.state as { fromList?: boolean } | null)?.fromList) {
       // The list entry still names the earlier choice: keep the one made since.
       const { cls, mag, sel, msel } = S;
-      addEventListener('popstate', () => { Object.assign(S, { cls, mag, sel, msel }); render(); }, { once: true });
+      addEventListener('popstate', () => { Object.assign(S, { cls, mag, sel, msel }); render(); focusChosen(); }, { once: true });
       history.back();
       return;
     }
     S.open = false;
+    after = focusChosen;
   }
   else return;
   render();
@@ -188,6 +197,8 @@ document.addEventListener('input', (e) => {
 
 const follow = () => { fromAddress(location.hash); render(); };
 addEventListener('popstate', follow);
+// Some controls differ between a narrow and a wide window.
+globalThis.matchMedia?.(NARROW).addEventListener('change', () => render());
 addEventListener('hashchange', () => { if (location.hash !== address()) follow(); });
 
 follow();

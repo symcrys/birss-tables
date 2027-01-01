@@ -81,7 +81,7 @@ export function chain(group: Group3D, magnetic: boolean): string {
 // Where the axes x′, y′, z′ of a form class lie in the axes of the group: rotation about z or the three images.
 export const turnText = (t: number | string[]): string => {
   if (typeof t === 'number') return L(`${tex(`${t}^\\circ`)} um ${tex('z')} gedreht`, `turned ${tex(`${t}^\\circ`)} about ${tex('z')}`);
-  const dir = (d: string) => d.replace('[1 1 0]', '[110]').replace('[-1 1 0]', '[\\bar{1}10]').replace(/^-/, '-');
+  const dir = (d: string) => d.replace('[1 1 0]', '[110]').replace('[-1 1 0]', '[\\bar{1}10]');
   return tex(`(x',y',z')\\parallel(${t.map(dir).join(',\\,')})`);
 };
 

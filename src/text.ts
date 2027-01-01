@@ -11,4 +11,5 @@ export const esc = (s: unknown): string => String(s).replace(/[&<>"']/g, (c) => 
 export const tex = (s: string, display = false): string => katex.renderToString(s, { throwOnError: false, displayMode: display });
 
 /** Phone width: list and sheet are shown one at a time. */
-export const narrow = (): boolean => globalThis.matchMedia?.('(max-width: 760px)').matches ?? false;
+export const NARROW = '(max-width: 760px)';
+export const narrow = (): boolean => globalThis.matchMedia?.(NARROW).matches ?? false;

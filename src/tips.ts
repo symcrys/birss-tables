@@ -121,6 +121,8 @@ export function initTips(): () => void {
     const more = box.hidden ? null : box.querySelector<HTMLElement>('.more');
     if (e.key === 'Tab' && more && !e.shiftKey && e.target === tipFor) { e.preventDefault(); more.focus(); return; }
     if (e.key === 'Tab' && more && e.shiftKey && e.target === more) { e.preventDefault(); tipFor?.focus(); return; }
+    // Onwards from the link: continue after the term, and close the tooltip.
+    if (e.key === 'Tab' && more && e.target === more) { tipFor?.focus(); hide(); return; }
     if (e.key === 'Escape') hide();
     else if ((e.key === 'Enter' || e.key === ' ') && target(e).matches('.term, span.chip[data-tip]')) { e.preventDefault(); show(e.target as HTMLElement, true); }
   });

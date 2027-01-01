@@ -17,7 +17,7 @@ const walk: (dir: string) => string[] = (dir) => readdirSync(dir).flatMap((f) =>
 });
 // not offline: the service worker itself, instructions to Cloudflare, licence texts
 // and the older formats of the formula fonts (every browser with a service worker takes the woff2 files)
-const without = /^(sw\.js|_headers|licenses\/.*|assets\/KaTeX_.*\.(woff|ttf))$/;
+const without = /^(sw\.js|_headers|_redirects|licenses\/.*|assets\/KaTeX_.*\.(woff|ttf))$/;
 const isMissing = walk(DIST).filter((p) => !without.test(p) && !list.includes(p));
 const excess = list.filter((p) => !existsSync(join(DIST, p)));
 

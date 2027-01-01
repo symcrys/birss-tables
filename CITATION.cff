@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you mention the app in teaching or publications, please cite it with these details."
+title: "Birss Tables"
+type: software
+authors:
+  - family-names: Lottermoser
+    given-names: Thomas
+    affiliation: "ETH Zürich"
+version: 0.1.0
+date-released: 2027-01-01
+license: MIT
+repository-code: "https://github.com/symcrys/birss-tables"
+url: "https://symcrys.org/birss-tables/"
+abstract: >-
+  Interactive tables of material tensors and crystal symmetry, after R. R. Birss,
+  Symmetry and Magnetism (1966): which components of a tensor of rank 0 to 4 are
+  allowed in the 32 crystal classes and the 122 magnetic point groups, and which
+  groups allow a given tensor or physical effect. Runs in the browser, as a web app
+  and offline, in English and German.
+keywords:
+  - crystallography
+  - material tensors
+  - point groups
+  - magnetic point groups
+  - symmetry
+references:
+  - type: book
+    title: "Symmetry and Magnetism"
+    authors:
+      - family-names: Birss
+        given-names: R. R.
+    year: 1966

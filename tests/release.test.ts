@@ -14,10 +14,15 @@ const walk = (dir: string): string[] => readdirSync(join(ROOT, dir)).flatMap((f)
   return statSync(join(ROOT, p)).isDirectory() ? walk(p) : [p];
 });
 
-test('version: semver, the same in src/version.ts and package.json; the service worker reads it', () => {
+test('version: semver, the same in src/version.ts, package.json, CHANGELOG.md and CITATION.cff; the service worker reads it', () => {
   assert.match(VERSION, /^\d+\.\d+\.\d+$/);
   assert.equal(JSON.parse(read('package.json')).version, VERSION);
   assert.match(read('CHANGELOG.md'), /^## \[Unreleased\]$/m);
+  const date = read('CHANGELOG.md').match(new RegExp(`^## \\[${VERSION.replace(/\./g, '\\.')}\\] - (\\d{4}-\\d{2}-\\d{2})$`, 'm'))?.[1];
+  assert.ok(date, 'CHANGELOG.md');
+  const citation = read('CITATION.cff');
+  assert.equal(citation.match(/^version: (.*)$/m)?.[1], VERSION, 'CITATION.cff: version');
+  assert.equal(citation.match(/^date-released: (.*)$/m)?.[1], date, 'CITATION.cff: date-released as in CHANGELOG.md');
   assert.match(read('sw.ts'), /^import \{ VERSION \} from '\.\/src\/version\.ts';$/m);
 });
 

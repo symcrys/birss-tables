@@ -12,7 +12,8 @@ Tables of R. R. Birss, *Symmetry and Magnetism*, North-Holland, 1966, transcribe
 | `table-6.md` | The colourless and black-and-white magnetic point groups with their generating matrices |
 | `table-7.md` | Symbol classes of i-tensors and c-tensors of the magnetic groups |
 
-The files are unchanged copies from the author's transcription project (commit a42615b). Notes in
+The files are copies from the author's transcription project (commit a42615b); what was changed since is
+recorded in the changelog of the file. Notes in
 them name the scans the transcription was read from; those files are not part of this repository.
 
 ## Corrections

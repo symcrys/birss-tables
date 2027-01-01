@@ -1,0 +1,6 @@
+/* All styles of the app: the shared fonts, colours and header of the family, the formulas, and the app's own. */
+@import '@symcrys/app-kit/fonts/fonts.css';
+@import 'katex/dist/katex.min.css';
+@import '@symcrys/app-kit/css/base.css';
+@import '@symcrys/app-kit/css/header.css';
+@import './app.css';

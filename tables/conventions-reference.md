@@ -360,6 +360,10 @@ generators σ(4), σ(7), σ'(1) give `±-4'_z`. As printed, ±4_z would occur wi
 reversal, and the row would have no fourfold rotoinversion although it contains `-1'` and `±4_z`.
 `table-6.md` has the correct value; see its pass-6 note.
 
+**A seventh book error, in Table 6 (found 2027-01-01).** `6'/mm'm`, classical subgroup (printed p. 97):
+the book prints `-6m2`; the generators σ(2), σ(5), σ(6) of the row and A in Table 7 (p. 107) give the
+turned setting `(-62m)`. Left as printed in `table-6.md`; see its note.
+
 **Relation to Point Group Symbols:** The generating matrices provide the actual mathematical
 implementation of the symmetry operations denoted by Hermann–Mauguin and Schoenflies symbols.
 
@@ -1040,3 +1044,4 @@ materials).
 - **2026-12-26** (PR #11): §5 said that all c-tensors vanish for the classical groups 𝒢 (type I) as well; by
   Birss pp. 122–123 that holds for the non-magnetic groups 𝒢′ only, and for static properties. The magnetic susceptibility was given as an
   example of a c-tensor; it relates two quantities that both change sign, so that it is an i-tensor.
+- **2027-01-01**: Added the seventh documented book error (classical subgroup of `6'/mm'm`).

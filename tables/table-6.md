@@ -320,8 +320,10 @@ the group generated in the row of the crystal class of the same name. 57 agree, 
 The exception is `6'/mm'm` (p. 97): the book prints the subgroup `-6m2`, but the printed generators σ(2),
 σ(5), σ(6) have the 2-fold axis along y, whereas the row `-6m2` (p. 96: σ(4), σ(5), σ(6)) has the mirror
 normal there. Table 7 (p. 107) names the same group `(-62m)` as A, and A equals the classical subgroup in
-groups that contain `-1'`. The table keeps the symbol as printed; the app shows `(-62m)`. The lists of
-operators do not show the difference, because `3(2⊥)` leaves the directions of the axes open.
+groups that contain `-1'`. Table 6 has no parentheses; it shows the setting by the order of the letters
+(`-6'2m'` next to `-6'm2'`), so in its own notation the entry would be `-62m`. The table keeps the symbol
+as printed; the app shows `(-62m)`, as in Table 7. The lists of operators do not show the difference,
+because `3(2⊥)` leaves the directions of the axes open.
 
 ## References
 

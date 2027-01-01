@@ -108,9 +108,19 @@ export function helpPage(): string {
       [L('axial, ungerader Rang', 'axial, odd rank'), '<b>B</b>', L('polar', 'polar')]])
     + p('Woher A und B kommen, steht unter <b>Magnetische Punktgruppen</b>.', 'Where A and B come from is explained under <b>Magnetic point groups</b>.')
     + example(`${sym("-3'm'")}, magnetoelektrischer Tensor (c, axial, Rang 2): A = ${sym('32')}, dort axial ${tex('L_2')}, also ${tex('xx=yy,\\; zz')}.`, `${sym("-3'm'")}, magnetoelectric tensor (c, axial, rank 2): A = ${sym('32')}, there axial ${tex('L_2')}, that is ${tex('xx=yy,\\; zz')}.`)
-    + `<h3>${L('Gedrehte Achsen', 'Rotated axes')}</h3>`
-    + p(`Eine Klammer um Gruppe oder Formklasse heisst: Die Form gilt in gedrehten Achsen. Die Formklasse nennt ihre Komponenten dann in eigenen Achsen ${tex("x',y',z'")}; ändert die Drehung etwas an den Komponenten, steht die Lage dieser Achsen am Ende des Wegs über den Komponenten.`,
-      `Parentheses around a group or form class mean: the form holds in rotated axes. The form class then names its components in its own axes ${tex("x',y',z'")}; where the rotation changes the components, the position of these axes is given at the end of the way above them.`)
+    + `<h3 data-sec="rotated">${L('Klammern: gedrehte Achsen', 'Parentheses: rotated axes')}</h3>`
+    + p('Eine Klammer um ein <b>Gruppensymbol</b> heisst: Die Gruppe ist gedreht gegenüber der üblichen Aufstellung ihrer Kristallklasse beschrieben. Das betrifft drei magnetische Gruppen:',
+      'Parentheses around a <b>group symbol</b> mean: the group is described turned against the usual setting of its crystal class. This concerns three magnetic groups:')
+    + tab([L('Gruppe', 'Group'), L('Kristallklasse', 'Crystal class'), L('Unterschied', 'Difference')], [
+      [sym("(2'm'm)"), sym('mm2'), L(`zweizählige Achse längs ${tex('x')} statt ${tex('z')}`, `twofold axis along ${tex('x')} instead of ${tex('z')}`)],
+      [sym("(-4'm2')"), sym('-42m'), L(`um ${tex('45^\\circ')} um ${tex('z')} gedreht`, `turned ${tex('45^\\circ')} about ${tex('z')}`)],
+      [sym("(-6'2m')"), sym('-6m2'), L(`um ${tex('30^\\circ')} um ${tex('z')} gedreht`, `turned ${tex('30^\\circ')} about ${tex('z')}`)]])
+    + example(`In ${sym('-42m')} liegen zweizählige Achsen längs ${tex('x')} und ${tex('y')}, die Spiegelebenen stehen senkrecht zu den Diagonalen. In ${sym("(-4'm2')")} ist es umgekehrt, und die zweizähligen Achsen sind mit Zeitumkehr kombiniert.`,
+      `In ${sym('-42m')}, twofold axes lie along ${tex('x')} and ${tex('y')}, and the mirror planes are perpendicular to the diagonals. In ${sym("(-4'm2')")} it is the other way round, and the twofold axes are combined with time reversal.`)
+    + p(`Dafür steht bei allen dreien die klassische Untergruppe (${sym('m')}, ${sym('mm2')}, ${sym('32')}) in ihrer üblichen Aufstellung. Auch bei klassischen Untergruppen und den zugehörigen Gruppen A und B kommen Klammern vor, mit derselben Bedeutung.`,
+      `In return, the classical subgroup of all three (${sym('m')}, ${sym('mm2')}, ${sym('32')}) is in its usual setting. Parentheses also occur around classical subgroups and the associated groups A and B, with the same meaning.`)
+    + p(`Eine Klammer um eine <b>Formklasse</b> heisst: Die Form gilt in gedrehten Achsen. Die Formklasse nennt ihre Komponenten dann in eigenen Achsen ${tex("x',y',z'")}; ändert die Drehung etwas an den Komponenten, steht die Lage dieser Achsen am Ende des Wegs über den Komponenten.`,
+      `Parentheses around a <b>form class</b> mean: the form holds in rotated axes. The form class then names its components in its own axes ${tex("x',y',z'")}; where the rotation changes the components, the position of these axes is given at the end of the way above them.`)
     + example(`${tex("(x',y',z')\\parallel(y,z,x)")} heisst: ${tex("x'")} liegt längs ${tex('y')}, ${tex("y'")} längs ${tex('z')}, ${tex("z'")} längs ${tex('x')}. Die Komponente ${tex("x'x'")} ist also ${tex('yy')}. Die App zeigt die Komponenten schon umgerechnet.`,
       `${tex("(x',y',z')\\parallel(y,z,x)")} means: ${tex("x'")} is along ${tex('y')}, ${tex("y'")} along ${tex('z')}, ${tex("z'")} along ${tex('x')}. So the component ${tex("x'x'")} is ${tex('yy')}. The app shows the components already converted.`);
 

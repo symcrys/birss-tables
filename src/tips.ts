@@ -23,7 +23,7 @@ export const TIPS: Record<string, [string, string, string]> = {
   inv: ['Polar oder axial: ob der Tensor unter Inversion ein zusätzliches Vorzeichen bekommt.', 'Polar or axial: whether the tensor picks up an extra sign under inversion.', 'basics'],
   time: ['i-Tensoren bleiben unter Zeitumkehr gleich, c-Tensoren wechseln das Vorzeichen.', 'i-tensors are unchanged under time reversal, c-tensors change sign.', 'basics'],
   intr: ['Indizes, die schon aus physikalischen Gründen vertauschbar sind, unabhängig vom Kristall.', 'Indices that can be exchanged for physical reasons alone, whatever the crystal.', 'voigt'],
-  rot: ['Die Form gilt in gedrehten Achsen. Die App zeigt die Komponenten in den Achsen der Gruppe selbst.', 'The form holds in rotated axes. The app shows the components in the axes of the group itself.', 'read'],
+  rot: ['Die Form gilt in gedrehten Achsen. Die App zeigt die Komponenten in den Achsen der Gruppe selbst.', 'The form holds in rotated axes. The app shows the components in the axes of the group itself.', 'rotated'],
   form: ['Ein Buchstabe von A bis U. Gleiche Formklasse heisst beim selben Rang gleiche Komponenten, in Klammern in gedrehten Achsen.', 'A letter from A to U. Same form class means same components at the same rank, in parentheses in rotated axes.', 'read']
 };
 export const term = (key: string, label: string): string => `<span class="term" tabindex="0" role="button" data-tip="${key}">${label}</span>`;

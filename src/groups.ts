@@ -16,6 +16,10 @@ export const sysName = (s: System): string => (LANG === 'de' ? SYSTEMS[s] : s);
 export const kindName = (k: number | 'P' | 'A'): string => (k === 0 || k === 'P' ? L('polar', 'polar') : L('axial', 'axial'));
 export const axesTex = (a: string): string => (a === 'any' ? L('beliebig', 'any') : tex(a.replace(/(-?\d'?)\/\/([xyz])/g, (_, n, x) => `${symTex(n)}\\parallel ${x}`)));
 
+const moreRotated = (): string => `<button class="more" data-help="rotated">${L('Mehr in der Hilfe', 'More in the help')}</button>`;
+/** Under a list of groups in which symbols in parentheses occur. */
+export const bracketNote = (): string => `<p class="small muted brackets">${L('Klammern: Die Gruppe ist gedreht gegenüber der üblichen Aufstellung ihrer Kristallklasse beschrieben.', 'Parentheses: the group is described turned against the usual setting of its crystal class.')} ${moreRotated()}</p>`;
+
 export function groupList(list: readonly Group3D[], current: string): string {
   // Spaces, typographic primes, the parentheses of turned groups and m-3 (the spelling of International Tables)
   // do not matter.
@@ -37,6 +41,7 @@ export function groupList(list: readonly Group3D[], current: string): string {
   }
   const greys = q && list === D.magnetic ? D.grey.filter((g) => norm(g.sym).includes(q) && q.includes("1'")) : [];
   if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: grau. Graue Gruppen haben hier kein eigenes Blatt; ihre Tensoren zeigt der Tensorbereich.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey. Grey groups have no page of their own here; the tensor area shows their tensors.`)}</p>`;
+  if (list.some((g) => turned(g) && hit(g))) html += bracketNote();
   return html || `<p class="muted small">${L('Nichts gefunden. Zeitumkehr wird als \' geschrieben, zum Beispiel 4\'mm\'.', 'Nothing found. Time reversal is written as \', for example 4\'mm\'.')}</p>`;
 }
 
@@ -104,7 +109,8 @@ export function sheet(group: Group3D, magnetic: boolean): string {
   let notes = '';
   if (cell.rot && cell.br) notes += `<p class="note">${L('Die Formklasse nennt die Komponenten in ihren eigenen, gedrehten Achsen. Gezeigt sind sie umgerechnet auf die Achsen der Gruppe.', 'The form class names the components in its own, rotated axes. They are shown converted to the axes of the group.')}</p>`;
   if (cell.rot && !cell.br) notes += `<p class="note">${L('Im Buch steht hier die Formklasse ohne Klammern (Druckfehler). Richtig ist die gedrehte Form, die hier gezeigt wird.', 'The book prints this form class without parentheses (misprint). The rotated form shown here is the correct one.')}</p>`;
-  if (turned(g)) notes = `<p class="note">${L(`Die Klammer um das Symbol heisst: Die Gruppe ist gedreht zur üblichen Aufstellung ihrer Kristallklasse ${tex(symTex(g.parent))} beschrieben. Es gelten die Bezugsachsen oben.`, `Parentheses around the symbol: the group is described turned against the usual setting of its crystal class ${tex(symTex(g.parent))}. The reference axes above apply.`)}</p>` + notes;
+  if (turned(g)) notes = `<p class="note brackets">${L(`Die Klammer um das Symbol heisst: Die Gruppe ist gedreht zur üblichen Aufstellung ihrer Kristallklasse ${tex(symTex(g.parent))} beschrieben. Es gelten die Bezugsachsen oben.`, `Parentheses around the symbol: the group is described turned against the usual setting of its crystal class ${tex(symTex(g.parent))}. The reference axes above apply.`)} ${moreRotated()}</p>` + notes;
+  else if (magnetic && [g.sub, g.A, g.B].some((s) => s?.startsWith('('))) notes += `<p class="note brackets">${L('Klammern um eine klassische Gruppe heissen: Sie ist gedreht gegenüber ihrer üblichen Aufstellung beschrieben.', 'Parentheses around a classical group: it is described turned against its usual setting.')} ${moreRotated()}</p>`;
   return `<button class="icon back" data-back>← ${L('Gruppen', 'Groups')}</button>
   <div class="card head"><h1 class="bigsym" tabindex="-1" aria-label="${L('Gruppe', 'Group')} ${esc(g.sym)}">${gsym(g)}</h1>
     <dl class="facts">

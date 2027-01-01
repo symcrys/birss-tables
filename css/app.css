@@ -110,7 +110,7 @@ svg.nye text { fill: var(--muted); font-size: 11px; }
 .whogrid > .corner, .whogrid > .whohead { border-top: 0; padding-top: 0; }
 .whogrid > .sys { margin: 0; padding-top: 12px; }
 .whogrid > .who { align-content: flex-start; }
-.whohead span { font-size: 13px; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+.whohead > span { font-size: 13px; color: var(--muted); margin-left: 4px; white-space: nowrap; }
 .whohead small { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
 .goto { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 0 12px; }
 .goto .bigsym { min-width: 0; }
@@ -141,7 +141,7 @@ svg.nye text { fill: var(--muted); font-size: 11px; }
   .whogrid > .sys { grid-column: 1 / -1; padding-bottom: 0; }
   .whogrid > .who { border-top: 0; padding-top: 4px; }
   .whohead b { display: block; font-size: 13px; }
-  .whohead span { margin-left: 0; }
+  .whohead > span { margin-left: 0; }
 }
 
 table.matrix.text th, table.matrix.text td { text-align: left; white-space: normal; }

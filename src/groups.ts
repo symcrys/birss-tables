@@ -36,7 +36,7 @@ export function groupList(list: readonly Group3D[], current: string): string {
     html += '</div>';
   }
   const greys = q && list === D.magnetic ? D.grey.filter((g) => norm(g.sym).includes(q) && q.includes("1'")) : [];
-  if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: graue Gruppe. Die i-Tensoren gleichen denen der Kristallklasse, alle c-Tensoren verschwinden.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey group. The i-tensors equal those of the crystal class, all c-tensors vanish.`)}</p>`;
+  if (greys.length) html += `<p class="note">${L(`${greys.map((g) => sym(g.sym)).join(', ')}: graue Gruppe. Die i-Tensoren gleichen denen der Kristallklasse, die c-Tensoren verschwinden für statische Eigenschaften.`, `${greys.map((g) => sym(g.sym)).join(', ')}: grey group. The i-tensors equal those of the crystal class, the c-tensors vanish for static properties.`)}</p>`;
   return html || `<p class="muted small">${L('Nichts gefunden. Zeitumkehr wird als \' geschrieben, zum Beispiel 4\'mm\'.', 'Nothing found. Time reversal is written as \', for example 4\'mm\'.')}</p>`;
 }
 
@@ -102,7 +102,7 @@ export function sheet(group: Group3D, magnetic: boolean): string {
   if (cell.rot && cell.br) notes += `<p class="note">${L('Die Formklasse nennt die Komponenten in ihren eigenen, gedrehten Achsen. Gezeigt sind sie umgerechnet auf die Achsen der Gruppe.', 'The form class names the components in its own, rotated axes. They are shown converted to the axes of the group.')}</p>`;
   if (cell.rot && !cell.br) notes += `<p class="note">${L('Im Buch steht hier die Formklasse ohne Klammern (Druckfehler). Richtig ist die gedrehte Form, die hier gezeigt wird.', 'The book prints this form class without parentheses (misprint). The rotated form shown here is the correct one.')}</p>`;
   if (turned(g)) notes = `<p class="note">${L(`Die Klammer um das Symbol heisst: Die Gruppe ist gedreht zur üblichen Aufstellung ihrer Kristallklasse ${tex(symTex(g.parent))} beschrieben. Es gelten die Bezugsachsen oben.`, `Parentheses around the symbol: the group is described turned against the usual setting of its crystal class ${tex(symTex(g.parent))}. The reference axes above apply.`)}</p>` + notes;
-  const fromGrey = !magnetic && S.greyFrom === g.sym ? `<p class="note">${L(`Aufgerufen für die graue Gruppe ${sym(`${g.sym}1'`)}: Ihre i-Tensoren sind die dieser Kristallklasse, ihre c-Tensoren verschwinden.`, `Opened for the grey group ${sym(`${g.sym}1'`)}: its i-tensors are those of this crystal class, its c-tensors vanish.`)}</p>` : '';
+  const fromGrey = !magnetic && S.greyFrom === g.sym ? `<p class="note">${L(`Aufgerufen für die graue Gruppe ${sym(`${g.sym}1'`)}: Ihre i-Tensoren sind die dieser Kristallklasse, ihre c-Tensoren verschwinden für statische Eigenschaften.`, `Opened for the grey group ${sym(`${g.sym}1'`)}: its i-tensors are those of this crystal class, its c-tensors vanish for static properties.`)}</p>` : '';
   return `<button class="icon back" data-back>← ${L('Gruppen', 'Groups')}</button>${fromGrey}
   <div class="card head"><h1 class="bigsym" tabindex="-1" aria-label="${L('Gruppe', 'Group')} ${esc(g.sym)}">${gsym(g)}</h1>
     <dl class="facts">

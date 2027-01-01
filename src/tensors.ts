@@ -44,9 +44,9 @@ export function tensorsPage(): string {
   }
   const nAllowed = groups122().filter((x) => indexOf(x.sym) >= 0).length;
   const classes: { name: string; note: string; list: (MagneticGroup | GreyGroup)[] }[] = [
-    { name: L('Farblos', 'Colourless'), note: L('ohne Zeitumkehr', 'no time reversal'), list: D.magnetic.filter((x) => !x.sub) },
-    { name: L('Grau', 'Grey'), note: L('Zeitumkehr allein ist Symmetrie', 'time reversal alone is a symmetry'), list: D.grey },
-    { name: L('Schwarz-weiss', 'Black-and-white'), note: L('Zeitumkehr nur kombiniert', 'time reversal only combined'), list: D.magnetic.filter((x) => x.sub) }
+    { name: term('colourless', L('Farblos', 'Colourless')), note: L('ohne Zeitumkehr', 'no time reversal'), list: D.magnetic.filter((x) => !x.sub) },
+    { name: term('grey', L('Grau', 'Grey')), note: L('Zeitumkehr allein ist Symmetrie', 'time reversal alone is a symmetry'), list: D.grey },
+    { name: term('blackwhite', L('Schwarz-weiss', 'Black-and-white')), note: L('Zeitumkehr nur kombiniert', 'time reversal only combined'), list: D.magnetic.filter((x) => x.sub) }
   ];
   const chip = (x: MagneticGroup | GreyGroup) => {
     const i = indexOf(x.sym), state = i < 0 ? 'no' : i === f ? 'same' : 'yes';

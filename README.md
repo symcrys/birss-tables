@@ -126,9 +126,8 @@ development the addresses may change; a change is listed in the changelog.
 
 ## Conventions
 
-- Axes, designations and group symbols follow Birss; the symbols of the grey groups, which its tables do not list, are
-  those of the class with 1′. Time reversal is an underline; a copied symbol carries an
-  apostrophe instead.
+- Axes, designations and group symbols follow Birss; the grey groups, which his tables do not list, carry the symbol
+  of the class with an underlined 1. Time reversal is an underline; a copied symbol carries an apostrophe instead.
 - x, y and z are orthogonal axes fixed in the crystal. Tetragonal, trigonal and hexagonal: z along the principal axis, y
   along a 2-fold axis or mirror normal if there is one. Monoclinic: z along the symmetry direction. Orthorhombic: along
   the 2-fold axes or mirror normals. Cubic: along the cube edges. Groups in parentheses are described in turned axes.
@@ -142,7 +141,7 @@ development the addresses may change; a change is listed in the changelog.
 | Path | Contents |
 |---|---|
 | `tables/` | Tables of the book, transcribed ([`tables/README.md`](tables/README.md)) |
-| `tools/build-data.ts` | Builds `src/data/data.json` from `tables/` and compares the tensor forms of every group with `symcrys` |
+| `tools/build-data.ts` | Builds `src/data/data.json` from `tables/` and compares the tensor forms of the tables with `symcrys` |
 | `src/` | The app in TypeScript: `state.ts` (state and address), `groups.ts` and `tensors.ts` (the areas), `forms.ts`, `representation.ts` and `dots.ts` (the views of a form), `effects.ts` (the effects), `help.ts`, `tips.ts` |
 | `css/`, `index.html` | Layout and styles; the shared ones come from `@symcrys/app-kit` |
 | `sw.ts`, `public/` | Offline use, manifest, icons, licences |

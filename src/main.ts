@@ -148,7 +148,13 @@ document.addEventListener('click', (e) => {
     if (t.tab === 'classes') { S.cls = t.group; S.sel = { rank: t.rank, k: t.k }; } else { S.mag = t.group; S.msel = { rank: t.rank, k: t.k }; }
     S.tab = t.tab; S.q = ''; S.open = true; S.gen = null; after = () => scrollTo(0, 0);
   } else if ('back' in d) {
-    if ((history.state as { fromList?: boolean } | null)?.fromList) { history.back(); return; }
+    if ((history.state as { fromList?: boolean } | null)?.fromList) {
+      // The list entry still names the earlier choice: keep the one made since.
+      const { cls, mag, sel, msel } = S;
+      addEventListener('popstate', () => { Object.assign(S, { cls, mag, sel, msel }); render(); }, { once: true });
+      history.back();
+      return;
+    }
     S.open = false;
   }
   else return;

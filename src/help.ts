@@ -29,6 +29,7 @@ export const WHERE: [string, string, number, string][] = [
   ['Pyromagnetismus', 'Pyromagnetism', 4, '2'],
   ['Magnetoelektrischer Effekt', 'Magnetoelectric effect', 4, '3'],
   ['Piezomagnetismus', 'Piezomagnetism', 4, '4'],
+  ['Transportgrössen in magnetisch geordneten Kristallen', 'Transport properties in magnetically ordered crystals', 5, '1'],
   ['Magnetische Anisotropie', 'Magnetic anisotropy', 5, '2'],
   ['Magnetostriktion, elastische Steifigkeit', 'Magnetostriction, elastic stiffness', 5, '3'],
   ['Magnetowiderstand und Hall-Effekt in Ferromagneten', 'Magnetoresistance and Hall effect in ferromagnets', 5, '4']
@@ -218,7 +219,7 @@ export function helpPage(): string {
       'For each effect the equation, the classification of the tensor, the behaviour of the linked quantities (i, c: under time reversal) and its index symmetry. For transport properties i or c does not follow from the quantities (see “Transport properties”).')
     + tab([L('Effekt', 'Effect'), L('Gleichung', 'Equation'), L('Tensor', 'Tensor'), L('Grössen', 'Quantities'), L('Indexsymmetrie', 'Index symmetry')], FX.map((fx) => {
       const [rank, kind, tp] = fx.key.split('.');
-      return [L(fx.de, fx.en), tex(fx.eqn), `${L('Rang', 'rank')} ${rank}, ${kind === 'P' ? 'polar' : 'axial'}, ${tp === 'E' ? 'i' : 'c'}`,
+      return [L(fx.de, fx.en), tex(fx.eqn), `${L('Rang', 'rank')} ${rank}, ${kind === 'P' ? 'polar' : 'axial'}, ${fx.asI ? L('wie i', 'as i') : tp === 'E' ? 'i' : 'c'}`,
         (fx.id === 'mr' ? ['E', 'J', 'alpha'] as Quantity[] : USES[fx.id]).map((k) => `${tex(QTY[k][0])}: ${L(PROP[k][0] ?? '', PROP[k][1] ?? PROP[k][0] ?? '')}`).join('<br>'), indexSymmetry(fx) || '–'];
     }))
     + `<h3>${L('Anisotropiekonstanten', 'Anisotropy constants')}</h3>`
@@ -232,7 +233,8 @@ export function helpPage(): string {
     + p('Für schwarz-weisse Gruppen nennt Birss zwei Wege:', 'For black-and-white groups Birss names two ways:')
     + boxes([
       box(L('Seine Regel', 'His rule'), p('Es zählen nur die Operationen ohne Zeitumkehr, also die klassische Untergruppe.', 'Only the operations without time reversal count, that is, the classical subgroup.')),
-      box(L('Ebenfalls zulässig: wie ein i-Tensor', 'Also admissible: as an i-tensor'), p('Es gilt die räumliche Symmetrie der ganzen Gruppe. <b>Diese Form zeigt die App.</b>', 'The spatial symmetry of the whole group applies. <b>This is the form the app shows.</b>'))], 'two')
+      box(L('Wo physikalische Gründe dafür sprechen: wie ein i-Tensor', 'Where physical considerations permit: as an i-tensor'), p('Es gilt die räumliche Symmetrie der ganzen Gruppe. <b>Diese Form zeigt die App.</b>', 'The spatial symmetry of the whole group applies. <b>This is the form the app shows.</b>'))], 'two')
+    + p(`Nach der Produktregel wären ${tex('\\rho')}, ${tex('\\kappa')} und der Magnetowiderstand c-Tensoren, und so nennt Birss sie auch. Behandelt werden sie hier wie i-Tensoren.`, `By the product rule ${tex('\\rho')}, ${tex('\\kappa')} and the magnetoresistance would be c-tensors, and Birss calls them so. Here they are treated as i-tensors.`)
     + p('Die Form der App hat höchstens so viele unabhängige Komponenten wie die nach der klassischen Untergruppe. Wo sich beide für die gewählte Gruppe unterscheiden, steht es beim Effekt. Bei farblosen und grauen Gruppen gibt es keinen Unterschied.',
       'The app’s form has at most as many independent components as the one from the classical subgroup. Where the two differ for the chosen group, the effect says so. For colourless and grey groups there is no difference.')
     + `<h3>${L('Satz von Onsager', 'Onsager’s theorem')}</h3>`

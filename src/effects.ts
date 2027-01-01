@@ -13,14 +13,14 @@ export type Pair = [string, string];
 /** A named effect: its equation, the tensor (key "rank.kind.time.intrinsic") and notes. */
 export interface Effect {
   id: EffectId; t: Topic; de: string; en: string; eqn: string; key: string; base: string;
-  transport?: boolean; ferro?: boolean; aniso?: boolean; open?: boolean; note?: Pair; ex?: string | Pair;
+  transport?: boolean; /** By the product rule a c-tensor, treated as an i-tensor (a transport property of even rank). */ asI?: boolean; ferro?: boolean; aniso?: boolean; open?: boolean; note?: Pair; ex?: string | Pair;
 }
 
 export const FX: Effect[] = [
-  { id: 'rho', t: 'T', de: 'Elektrischer Widerstand', en: 'Electrical resistivity', eqn: 'E_i=\\rho_{ij}J_j', key: '2.P.E.SymmetricFirstPair', base: '\\rho', transport: true },
-  { id: 'kappa', t: 'T', de: 'Wärmeleitung', en: 'Thermal conduction', eqn: 'q_i=-\\kappa_{ij}\\,\\partial_j\\theta', key: '2.P.E.SymmetricFirstPair', base: '\\kappa', transport: true },
+  { id: 'rho', t: 'T', de: 'Elektrischer Widerstand', en: 'Electrical resistivity', eqn: 'E_i=\\rho_{ij}J_j', key: '2.P.E.SymmetricFirstPair', base: '\\rho', transport: true, asI: true },
+  { id: 'kappa', t: 'T', de: 'Wärmeleitung', en: 'Thermal conduction', eqn: 'q_i=-\\kappa_{ij}\\,\\partial_j\\theta', key: '2.P.E.SymmetricFirstPair', base: '\\kappa', transport: true, asI: true },
   { id: 'hall', t: 'T', de: 'Hall-Effekt', en: 'Hall effect', eqn: 'E_i=\\rho_{ij}J_j+R_{ijk}J_jH_k', key: '3.A.E.Hall', base: 'R', transport: true },
-  { id: 'mr', t: 'T', de: 'Magnetowiderstand', en: 'Magnetoresistance', eqn: '\\rho^{s}_{ij}(\\alpha)=a_{ij}+a_{klij}\\alpha_k\\alpha_l', key: '4.P.E.SymmetricPairs', base: 'a', transport: true, ferro: true,
+  { id: 'mr', t: 'T', de: 'Magnetowiderstand', en: 'Magnetoresistance', eqn: '\\rho^{s}_{ij}(\\alpha)=a_{ij}+a_{klij}\\alpha_k\\alpha_l', key: '4.P.E.SymmetricPairs', base: 'a', transport: true, asI: true, ferro: true,
     note: ['Gezeigt ist der symmetrische Anteil ρˢ des Widerstands. Dazu kommt ein antisymmetrischer Anteil a<sub>kij</sub>α<sub>k</sub>, linear in α (Hall-Effekt des Ferromagneten); er hat dieselbe Form wie R beim Hall-Effekt.', 'Shown is the symmetric part ρˢ of the resistivity. There is also an antisymmetric part a<sub>kij</sub>α<sub>k</sub>, linear in α (Hall effect of the ferromagnet); it has the same form as R in the Hall effect.'] },
   { id: 'eps', t: 'D', de: 'Dielektrizität', en: 'Permittivity', eqn: 'D_i=\\varepsilon_{ij}E_j', key: '2.P.E.SymmetricFirstPair', base: '\\varepsilon' },
   { id: 'piezo', t: 'D', de: 'Piezoelektrizität', en: 'Piezoelectricity', eqn: 'P_i=d_{ijk}T_{jk}', key: '3.P.E.SymmetricLastPair', base: 'd', ex: ['α-Quarz', 'α-quartz'] },
